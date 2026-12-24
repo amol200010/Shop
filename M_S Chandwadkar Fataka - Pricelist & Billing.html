@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M/S Chandwadkar Fataka - Pricelist & Order</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            maroon: {
+              800: '#6B111B',
+              900: '#4A0B12',
+              950: '#32060B'
+            },
+            saffron: {
+              500: '#F97316',
+              600: '#EA580C'
+            },
+            gold: {
+              300: '#FDE68A',
+              400: '#FACC15',
+              500: '#EAB308',
+              600: '#CA8A04'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FFFBF5;
+      color: #1F2937;
+    }
+
+    /* Hide scrollbar for category pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Remove number input arrows */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+
+    /* Subtle festive pattern for header */
+    .festive-header {
+      background: linear-gradient(135deg, #32060B 0%, #6B111B 50%, #4A0B12 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .festive-header::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 15% 50%, rgba(250, 204, 21, 0.14) 0%, transparent 45%),
+                        radial-gradient(circle at 85% 30%, rgba(249, 115, 22, 0.18) 0%, transparent 45%);
+      pointer-events: none;
+    }
+
+    /* Print styling: ONLY print the bill cleanly on A4 */
+    @media print {
+      @page {
+        size: A4;
+        margin: 10mm;
+      }
+      body {
+        background: #FFFFFF !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #bill-view {
+        display: block !important;
+        position: static !important;
+        inset: auto !important;
+        background: transparent !important;
+        padding: 0 !important;
+      }
+      #bill-card {
+        box-shadow: none !important;
+        border: 1px solid #D1D5DB !important;
+        border-radius: 0 !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="no-print fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="no-print festive-header text-white shadow-lg border-b-4 border-gold-500">
+    <div class="relative z-10 max-w-6xl mx-auto px-4 py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex items-start sm:items-center gap-3.5">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-gold-400 to-saffron-500 flex items-center justify-center shadow-md shrink-0 text-maroon-950">
+          <i class="fa-solid fa-fire-flame-curved text-2xl sm:text-3xl"></i>
+        </div>
+        <div>
+          <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-gold-300 flex items-center gap-1.5">
+            <i class="fa-solid fa-sparkles"></i> Shubh Deepawali • Wholesale & Retail
+          </p>
+          <h1 id="header-shop-name" class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white">
+            M/S Chandwadkar Fataka
+          </h1>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-xs sm:text-sm text-amber-100/90">
+            <span class="flex items-center gap-1.5">
+              <i class="fa-solid fa-location-dot text-gold-400"></i>
+              <span id="header-shop-address">Nashik, Maharashtra</span>
+            </span>
+            <a id="header-whatsapp-link" href="#" target="_blank" rel="noopener" class="flex items-center gap-1.5 hover:text-gold-300 transition">
+              <i class="fa-brands fa-whatsapp text-green-400"></i>
+              <span id="header-shop-phone">+91 9876543210</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 self-start sm:self-center">
+        <button id="open-admin-btn" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-gold-400/40 text-gold-300 text-xs sm:text-sm font-semibold transition flex items-center gap-2 backdrop-blur-sm">
+          <i class="fa-solid fa-user-shield"></i>
+          <span>Owner / Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CUSTOMER PRICELIST VIEW ================= -->
+  <main id="customer-view" class="no-print flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 pt-5 pb-32">
+
+    <!-- Info Banner -->
+    <div class="mb-4 bg-amber-50 border border-amber-200 rounded-2xl p-3 sm:p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-amber-900">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-circle-info text-saffron-500 text-base"></i>
+        <span>Select quantities below and click <strong>"Order Final Kara & Bill Tayar Kara"</strong> to generate your bill and send on WhatsApp.</span>
+      </div>
+      <span id="catalog-count-badge" class="bg-amber-200/70 text-amber-950 font-semibold px-2.5 py-0.5 rounded-full text-xs">
+        0 Products
+      </span>
+    </div>
+
+    <!-- Search & Category Filter Bar -->
+    <div class="sticky top-0 z-20 bg-[#FFFBF5]/95 backdrop-blur-md pt-1 pb-3 space-y-3">
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <div class="relative flex-1">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search fireworks (e.g., Sparklers, Flower Pot, Sky Shot)..."
+            class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-amber-200 bg-white focus:outline-none focus:ring-2 focus:ring-saffron-500 text-sm shadow-sm"
+          />
+          <button id="clear-search-btn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 p-1">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <button id="clear-cart-btn" class="hidden px-4 py-2.5 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 text-sm font-semibold transition flex items-center justify-center gap-2 shrink-0">
+          <i class="fa-solid fa-trash-can"></i>
+          <span>Clear Order</span>
+        </button>
+      </div>
+
+      <!-- Category Pills -->
+      <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Pricelist Table (Desktop) -->
+    <div class="hidden md:block bg-white rounded-2xl shadow-sm border border-amber-100 overflow-hidden mt-1">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-maroon-900 text-gold-300 text-xs uppercase tracking-wider">
+            <th class="py-3.5 px-4 w-14 text-center">Sr.</th>
+            <th class="py-3.5 px-4">Product Name</th>
+            <th class="py-3.5 px-4">Category</th>
+            <th class="py-3.5 px-4">Packing</th>
+            <th class="py-3.5 px-4 text-right">Rate (₹)</th>
+            <th class="py-3.5 px-4 text-center w-40">Quantity</th>
+            <th class="py-3.5 px-4 text-right w-32">Total (₹)</th>
+          </tr>
+        </thead>
+        <tbody id="desktop-product-rows" class="divide-y divide-gray-100 text-sm">
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pricelist Cards (Mobile) -->
+    <div id="mobile-product-cards" class="md:hidden grid grid-cols-1 gap-3 mt-1">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Empty Search State -->
+    <div id="empty-state" class="hidden text-center py-14 bg-white rounded-2xl border border-dashed border-amber-300 mt-3">
+      <i class="fa-solid fa-magnifying-glass text-4xl text-amber-300 mb-3"></i>
+      <h3 class="text-base font-bold text-gray-800">No products found</h3>
+      <p class="text-sm text-gray-500 mt-1">Try changing your search keyword or selecting "All" category.</p>
+    </div>
+
+    <!-- Footer Note -->
+    <p id="footer-note-display" class="text-center text-xs text-gray-500 mt-8">
+      Happy Diwali! Prices are subject to stock availability.
+    </p>
+  </main>
+
+  <!-- ================= STICKY BOTTOM ORDER BAR ================= -->
+  <div id="sticky-order-bar" class="no-print fixed bottom-0 left-0 right-0 z-30 bg-maroon-950/95 backdrop-blur-md border-t-2 border-gold-500 text-white shadow-[0_-8px_30px_rgba(0,0,0,0.2)]">
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 sm:gap-5">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gold-400/20 border border-gold-400/40 flex items-center justify-center text-gold-300 shrink-0">
+          <i class="fa-solid fa-bag-shopping text-lg"></i>
+        </div>
+        <div>
+          <p class="text-[11px] sm:text-xs text-amber-200 font-medium">
+            Selected: <strong id="bar-item-count" class="text-white">0 items</strong>
+          </p>
+          <p class="text-lg sm:text-xl font-extrabold text-gold-400 leading-tight">
+            ₹<span id="bar-grand-total">0</span>
+          </p>
+        </div>
+      </div>
+
+      <button
+        id="finalize-order-btn"
+        class="px-4 sm:px-6 py-3 rounded-xl bg-gradient-to-r from-gold-400 to-saffron-500 hover:from-gold-300 hover:to-saffron-400 text-maroon-950 font-extrabold text-xs sm:text-sm md:text-base shadow-lg transition transform active:scale-95 flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+        disabled
+      >
+        <span>Order Final Kara & Bill Tayar Kara</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= BILL / INVOICE VIEW MODAL ================= -->
+  <div id="bill-view" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-3xl mx-auto">
+
+      <!-- Top Action Bar (Hidden when printing) -->
+      <div class="no-print flex flex-wrap items-center justify-between gap-2 mb-3">
+        <button id="bill-back-btn" class="px-4 py-2 rounded-xl bg-white text-gray-800 hover:bg-gray-100 font-semibold text-sm shadow flex items-center gap-2">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Back / Edit Order</span>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button id="print-bill-btn" class="px-4 py-2 rounded-xl bg-maroon-800 hover:bg-maroon-900 text-white font-semibold text-sm shadow flex items-center gap-2">
+            <i class="fa-solid fa-print"></i>
+            <span>Print / PDF Save</span>
+          </button>
+          <button id="whatsapp-bill-btn" class="px-4 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-sm shadow flex items-center gap-2">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span>WhatsApp var Pathva</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Customer Details Input Card (Hidden when printing) -->
+      <div class="no-print bg-white rounded-2xl shadow-lg p-4 sm:p-5 mb-4 border border-amber-200">
+        <h3 class="text-sm font-bold text-maroon-900 uppercase tracking-wide flex items-center gap-2 mb-3">
+          <i class="fa-solid fa-user text-saffron-500"></i>
+          Customer Details (Bill & WhatsApp sathi)
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1">Customer Name <span class="text-red-500">*</span></label>
+            <input type="text" id="cust-name" placeholder="e.g., Rajesh Patil" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-saffron-500 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1">Mobile Number <span class="text-red-500">*</span></label>
+            <input type="tel" id="cust-mobile" maxlength="10" placeholder="10-digit mobile number" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-saffron-500 text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-gray-600 mb-1">Delivery Address / Note (Optional)</label>
+            <input type="text" id="cust-address" placeholder="e.g., College Road, Nashik (Pickup at 6 PM)" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-saffron-500 text-sm" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Printable Invoice Card -->
+      <div id="bill-card" class="bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-200">
+        <!-- Bill Header -->
+        <div class="bg-maroon-900 text-white p-5 sm:p-6 border-b-4 border-gold-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-gold-300">Order Estimate / Invoice</p>
+            <h2 id="bill-shop-name" class="text-2xl font-extrabold mt-0.5">M/S Chandwadkar Fataka</h2>
+            <p id="bill-shop-address" class="text-sm text-amber-100 mt-0.5">Nashik, Maharashtra</p>
+            <p class="text-sm text-amber-100">Phone / WhatsApp: <span id="bill-shop-phone">+91 9876543210</span></p>
+          </div>
+          <div class="sm:text-right bg-white/10 rounded-xl px-4 py-2.5 border border-gold-400/30">
+            <p class="text-xs text-gold-300">Invoice No.</p>
+            <p id="bill-invoice-no" class="font-bold text-base tracking-wide">CF-1001</p>
+            <p class="text-xs text-gold-300 mt-1">Date</p>
+            <p id="bill-date" class="font-medium text-sm">23/12/2026</p>
+          </div>
+        </div>
+
+        <!-- Customer Info Summary -->
+        <div class="p-5 sm:p-6 bg-amber-50/60 border-b border-gray-200 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <div>
+            <p class="text-xs uppercase font-bold text-gray-500">Billed To</p>
+            <p id="bill-cust-name" class="font-bold text-gray-900 text-base mt-0.5">Walk-in Customer</p>
+            <p id="bill-cust-mobile" class="text-gray-700">-</p>
+          </div>
+          <div class="sm:text-right">
+            <p class="text-xs uppercase font-bold text-gray-500">Address / Note</p>
+            <p id="bill-cust-address" class="text-gray-700 mt-0.5">-</p>
+          </div>
+        </div>
+
+        <!-- Itemized Table -->
+        <div class="p-4 sm:p-6 overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b-2 border-maroon-900 text-maroon-900 text-xs uppercase">
+                <th class="py-2.5 pr-2 w-10">#</th>
+                <th class="py-2.5 px-2">Product</th>
+                <th class="py-2.5 px-2 text-center">Qty</th>
+                <th class="py-2.5 px-2 text-right">Rate (₹)</th>
+                <th class="py-2.5 pl-2 text-right">Amount (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="bill-items-body" class="divide-y divide-gray-200">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+
+          <!-- Grand Total Box -->
+          <div class="mt-5 flex justify-end">
+            <div class="w-full sm:w-72 bg-maroon-900 text-white rounded-xl p-4 shadow-sm">
+              <div class="flex justify-between text-xs text-amber-200 mb-1">
+                <span>Total Items</span>
+                <span id="bill-total-items">0</span>
+              </div>
+              <div class="flex justify-between text-lg font-extrabold text-gold-400 border-t border-white/20 pt-2">
+                <span>Grand Total</span>
+                <span>₹<span id="bill-grand-total">0</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bill Footer -->
+        <div class="px-5 py-4 bg-gray-50 border-t border-gray-200 text-center text-xs text-gray-600">
+          <p id="bill-footer-note" class="font-medium">Happy Diwali! Prices are subject to stock availability.</p>
+          <p class="mt-1 text-gray-400">Thank you for shopping with us!</p>
+        </div>
+      </div>
+
+      <!-- Bottom New Order Button (Hidden when printing) -->
+      <div class="no-print mt-4 flex justify-center">
+        <button id="bill-new-order-btn" class="px-5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-maroon-900 font-bold text-sm transition flex items-center gap-2">
+          <i class="fa-solid fa-rotate-right"></i>
+          <span>Start New Order (Clear Cart)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN PIN MODAL ================= -->
+  <div id="admin-pin-modal" class="no-print hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-amber-200">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-extrabold text-maroon-900 flex items-center gap-2">
+          <i class="fa-solid fa-lock text-saffron-500"></i>
+          Owner Login
+        </h3>
+        <button id="close-pin-modal-btn" class="text-gray-400 hover:text-gray-600 p-1">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <p class="text-xs text-gray-500 mb-4">Enter Admin PIN to update products, rates, and shop settings. (Default PIN: <strong>1234</strong>)</p>
+      <input
+        type="password"
+        id="admin-pin-input"
+        maxlength="10"
+        placeholder="Enter PIN"
+        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-saffron-500 text-center text-lg font-bold tracking-widest mb-3"
+      />
+      <p id="pin-error-msg" class="hidden text-xs text-red-600 font-semibold text-center mb-3">Incorrect PIN. Please try again.</p>
+      <button id="submit-pin-btn" class="w-full py-3 rounded-xl bg-maroon-900 hover:bg-maroon-800 text-gold-300 font-bold text-sm transition shadow">
+        Unlock Admin Panel
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN PANEL MODAL ================= -->
+  <div id="admin-panel-modal" class="no-print hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden border border-amber-200">
+
+      <!-- Admin Header -->
+      <div class="bg-maroon-900 text-white px-5 py-4 flex items-center justify-between border-b-2 border-gold-500">
+        <div class="flex items-center gap-3">
+          <i class="fa-solid fa-user-shield text-gold-400 text-xl"></i>
+          <div>
+            <h2 class="text-lg font-extrabold">Owner / Admin Panel</h2>
+            <p class="text-xs text-amber-200">Changes save automatically to this browser</p>
+          </div>
+        </div>
+        <button id="close-admin-btn" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-sm font-semibold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-xmark"></i>
+          <span>Close</span>
+        </button>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="flex border-b border-gray-200 bg-gray-50 px-4">
+        <button data-tab="products" class="admin-tab-btn px-4 py-3 text-sm font-bold border-b-2 border-maroon-900 text-maroon-900 flex items-center gap-2">
+          <i class="fa-solid fa-boxes-stacked"></i>
+          <span>Manage Products</span>
+        </button>
+        <button data-tab="settings" class="admin-tab-btn px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-gray-500 hover:text-gray-800 flex items-center gap-2">
+          <i class="fa-solid fa-gear"></i>
+          <span>Shop Settings</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: MANAGE PRODUCTS -->
+      <div id="tab-products" class="p-4 sm:p-6 space-y-6">
+
+        <!-- Add / Edit Product Form -->
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h3 id="product-form-title" class="text-sm font-bold text-maroon-900 uppercase tracking-wide flex items-center gap-2">
+              <i class="fa-solid fa-plus-circle text-saffron-500"></i>
+              Add New Product
+            </h3>
+            <button id="cancel-edit-product-btn" class="hidden text-xs font-semibold text-red-600 hover:underline">
+              Cancel Edit
+            </button>
+          </div>
+
+          <form id="product-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+            <input type="hidden" id="prod-edit-id" value="" />
+            <div class="lg:col-span-2">
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Product Name *</label>
+              <input type="text" id="prod-name" required placeholder="e.g., 15cm Color Sparklers" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Category *</label>
+              <select id="prod-category" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-saffron-500">
+                <!-- Populated by JS -->
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Packing / Unit *</label>
+              <input type="text" id="prod-unit" required placeholder="e.g., 1 Box" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Rate (₹) *</label>
+              <input type="number" id="prod-rate" min="1" required placeholder="120" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500" />
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="flex items-center gap-1.5 text-xs font-semibold text-gray-700 cursor-pointer shrink-0">
+                <input type="checkbox" id="prod-instock" checked class="w-4 h-4 accent-maroon-900 rounded" />
+                In Stock
+              </label>
+              <button type="submit" id="save-product-btn" class="flex-1 py-2 px-3 rounded-xl bg-maroon-900 hover:bg-maroon-800 text-gold-300 font-bold text-sm transition shadow">
+                Add
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Backup Tools (Export / Import JSON) -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="text-sm font-bold text-gray-800">
+            All Products (<span id="admin-prod-count">0</span>)
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="export-json-btn" class="px-3.5 py-2 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 text-xs font-semibold flex items-center gap-1.5">
+              <i class="fa-solid fa-download text-blue-600"></i>
+              Export Backup (JSON)
+            </button>
+            <label class="px-3.5 py-2 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-upload text-green-600"></i>
+              Import Backup
+              <input type="file" id="import-json-input" accept=".json" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Existing Products Table -->
+        <div class="overflow-x-auto border border-gray-200 rounded-xl">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead class="bg-gray-100 text-gray-700 text-xs uppercase">
+              <tr>
+                <th class="py-2.5 px-3">Product Name</th>
+                <th class="py-2.5 px-3">Category</th>
+                <th class="py-2.5 px-3">Unit</th>
+                <th class="py-2.5 px-3 w-28">Rate (₹)</th>
+                <th class="py-2.5 px-3 text-center">Stock</th>
+                <th class="py-2.5 px-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-product-rows" class="divide-y divide-gray-100">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: SHOP SETTINGS -->
+      <div id="tab-settings" class="hidden p-4 sm:p-6">
+        <form id="settings-form" class="max-w-xl space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Shop Name</label>
+            <input type="text" id="set-shop-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Shop Address</label>
+            <input type="text" id="set-shop-address" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">WhatsApp Number (10-digit Indian number)</label>
+            <input type="tel" id="set-shop-phone" maxlength="10" required placeholder="9876543210" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500" />
+            <p class="text-[11px] text-gray-500 mt-1">Customer bills sent via WhatsApp will go to this number (+91 added automatically).</p>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Footer Note (shown on pricelist & bill)</label>
+            <input type="text" id="set-footer-note" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Admin PIN</label>
+            <input type="text" id="set-admin-pin" minlength="4" maxlength="10" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500" />
+          </div>
+          <div class="pt-2">
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-maroon-900 hover:bg-maroon-800 text-gold-300 font-bold text-sm transition shadow flex items-center gap-2">
+              <i class="fa-solid fa-floppy-disk"></i>
+              Save Settings
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= APPLICATION JAVASCRIPT ================= -->
+  <script>
+    // Storage Keys
+    const STORAGE_KEYS = {
+      SETTINGS: 'chandwadkar_fataka_settings_v1',
+      PRODUCTS: 'chandwadkar_fataka_products_v1',
+      INVOICE_SEQ: 'chandwadkar_fataka_inv_seq_v1'
+    };
+
+    // Categories
+    const CATEGORIES = [
+      'All',
+      'Sparklers',
+      'Flower Pots',
+      'Ground Chakkars',
+      'Rockets',
+      'Bombs & Sound',
+      'Sky Shots',
+      'Kids Special'
+    ];
+
+    // Default Shop Settings
+    const DEFAULT_SETTINGS = {
+      shopName: 'M/S Chandwadkar Fataka',
+      address: 'Nashik, Maharashtra',
+      phone: '9876543210',
+      footerNote: 'Happy Diwali! Prices are subject to stock availability.',
+      adminPin: '1234'
+    };
+
+    // Preloaded Realistic Indian Fireworks Data (20 products)
+    const DEFAULT_PRODUCTS = [
+      { id: 1, name: '10cm Electric Sparklers', category: 'Sparklers', unit: '1 Box (10 pcs)', rate: 30, inStock: true },
+      { id: 2, name: '15cm Color Sparklers', category: 'Sparklers', unit: '1 Box (10 pcs)', rate: 65, inStock: true },
+      { id: 3, name: '30cm Gold Sparklers', category: 'Sparklers', unit: '1 Box (5 pcs)', rate: 90, inStock: true },
+      { id: 4, name: 'Big Flower Pots (Anar)', category: 'Flower Pots', unit: '1 Box (10 pcs)', rate: 110, inStock: true },
+      { id: 5, name: 'Special Flower Pots', category: 'Flower Pots', unit: '1 Box (10 pcs)', rate: 160, inStock: true },
+      { id: 6, name: 'Ashoka Flower Pots Deluxe', category: 'Flower Pots', unit: '1 Box (10 pcs)', rate: 220, inStock: true },
+      { id: 7, name: 'Ground Chakkar Big', category: 'Ground Chakkars', unit: '1 Box (10 pcs)', rate: 95, inStock: true },
+      { id: 8, name: 'Ground Chakkar Deluxe', category: 'Ground Chakkars', unit: '1 Box (10 pcs)', rate: 180, inStock: true },
+      { id: 9, name: 'Whistling Rocket', category: 'Rockets', unit: '1 Box (10 pcs)', rate: 190, inStock: true },
+      { id: 10, name: 'Rocket Bomb', category: 'Rockets', unit: '1 Box (10 pcs)', rate: 140, inStock: true },
+      { id: 11, name: 'Laxmi Bomb (Bijli)', category: 'Bombs & Sound', unit: '1 Box (10 pcs)', rate: 100, inStock: true },
+      { id: 12, name: 'Hydro Bomb', category: 'Bombs & Sound', unit: '1 Box (10 pcs)', rate: 130, inStock: true },
+      { id: 13, name: '1000 Wala Garland', category: 'Bombs & Sound', unit: '1 Pkt', rate: 320, inStock: true },
+      { id: 14, name: '2000 Wala Garland', category: 'Bombs & Sound', unit: '1 Pkt', rate: 620, inStock: true },
+      { id: 15, name: '12 Shot Sky Shot', category: 'Sky Shots', unit: '1 Box', rate: 280, inStock: true },
+      { id: 16, name: '30 Shot Multicolor Sky Shot', category: 'Sky Shots', unit: '1 Box', rate: 580, inStock: true },
+      { id: 17, name: 'Twinkling Star (1.5 Feet)', category: 'Kids Special', unit: '1 Box (10 pcs)', rate: 55, inStock: true },
+      { id: 18, name: 'Color Pencil (Magic)', category: 'Kids Special', unit: '1 Box (10 pcs)', rate: 85, inStock: true },
+      { id: 19, name: 'Pop Pop (Magic Snaps)', category: 'Kids Special', unit: '1 Box (50 pcs)', rate: 25, inStock: true },
+      { id: 20, name: 'Kit Kat (Crackling)', category: 'Kids Special', unit: '1 Box (10 pcs)', rate: 45, inStock: false }
+    ];
+
+    // App State
+    let settings = { ...DEFAULT_SETTINGS };
+    let products = [];
+    let cart = {}; // { productId: qty }
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let currentInvoiceNo = '';
+
+    // Utility: Safe JSON Load
+    function loadFromStorage() {
+      try {
+        const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+        if (savedSettings) {
+          settings = { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) };
+        }
+      } catch (e) {
+        settings = { ...DEFAULT_SETTINGS };
+      }
+
+      try {
+        const savedProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+        if (savedProducts) {
+          const parsed = JSON.parse(savedProducts);
+          products = Array.isArray(parsed) && parsed.length > 0 ? parsed : [...DEFAULT_PRODUCTS];
+        } else {
+          products = [...DEFAULT_PRODUCTS];
+        }
+      } catch (e) {
+        products = [...DEFAULT_PRODUCTS];
+      }
+    }
+
+    function saveSettings() {
+      localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+    }
+
+    function saveProducts() {
+      localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
+    }
+
+    // Toast notification (No alert() used anywhere)
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-green-700 text-white border-green-500',
+        error: 'bg-red-700 text-white border-red-500',
+        info: 'bg-maroon-900 text-gold-300 border-gold-500'
+      };
+      const icons = {
+        success: 'fa-circle-check',
+        error: 'fa-circle-exclamation',
+        info: 'fa-circle-info'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-xl border text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
+      el.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span>${message}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateX(20px)';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    // Apply shop settings to UI
+    function renderShopInfo() {
+      document.title = `${settings.shopName} - Pricelist & Order`;
+      document.getElementById('header-shop-name').textContent = settings.shopName;
+      document.getElementById('header-shop-address').textContent = settings.address;
+      document.getElementById('header-shop-phone').textContent = `+91 ${settings.phone}`;
+      document.getElementById('header-whatsapp-link').href = `https://wa.me/91${settings.phone.replace(/\D/g, '')}`;
+      document.getElementById('footer-note-display').textContent = settings.footerNote || '';
+
+      // Bill view headers
+      document.getElementById('bill-shop-name').textContent = settings.shopName;
+      document.getElementById('bill-shop-address').textContent = settings.address;
+      document.getElementById('bill-shop-phone').textContent = `+91 ${settings.phone}`;
+      document.getElementById('bill-footer-note').textContent = settings.footerNote || '';
+    }
+
+    // Render Category Pills
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills');
+      container.innerHTML = '';
+      CATEGORIES.forEach(cat => {
+        const isActive = cat === activeCategory;
+        const btn = document.createElement('button');
+        btn.className = isActive
+          ? 'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-maroon-900 text-gold-300 shadow-sm border border-gold-500/40 transition'
+          : 'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-gray-700 border border-amber-200 hover:border-saffron-500 hover:text-maroon-900 transition';
+        btn.textContent = cat;
+        btn.addEventListener('click', () => {
+          activeCategory = cat;
+          renderCategoryPills();
+          renderProducts();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    // Populate Category Dropdown inside Admin Form
+    function renderAdminCategoryOptions() {
+      const select = document.getElementById('prod-category');
+      select.innerHTML = '';
+      CATEGORIES.filter(c => c !== 'All').forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        select.appendChild(opt);
+      });
+    }
+
+    // Filter Products
+    function getFilteredProducts() {
+      return products.filter(p => {
+        const matchCat = activeCategory === 'All' || p.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchSearch = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+    }
+
+    // Update Cart Quantity
+    function setCartQty(productId, newQty) {
+      const prod = products.find(p => p.id === productId);
+      if (!prod || !prod.inStock) return;
+      const qty = Math.max(0, Math.min(999, parseInt(newQty, 10) || 0));
+      if (qty === 0) {
+        delete cart[productId];
+      } else {
+        cart[productId] = qty;
+      }
+      renderProducts();
+      updateStickyBar();
+    }
+
+    // Update Sticky Order Bar
+    function updateStickyBar() {
+      let itemCount = 0;
+      let grandTotal = 0;
+
+      Object.entries(cart).forEach(([id, qty]) => {
+        const prod = products.find(p => p.id === Number(id));
+        if (prod && prod.inStock && qty > 0) {
+          itemCount += 1;
+          grandTotal += prod.rate * qty;
+        }
+      });
+
+      document.getElementById('bar-item-count').textContent = `${itemCount} ${itemCount === 1 ? 'item' : 'items'}`;
+      document.getElementById('bar-grand-total').textContent = grandTotal.toLocaleString('en-IN');
+
+      const finalizeBtn = document.getElementById('finalize-order-btn');
+      const clearCartBtn = document.getElementById('clear-cart-btn');
+      finalizeBtn.disabled = itemCount === 0;
+      if (itemCount > 0) {
+        clearCartBtn.classList.remove('hidden');
+      } else {
+        clearCartBtn.classList.add('hidden');
+      }
+    }
+
+    // Render Customer Pricelist (Desktop Table + Mobile Cards)
+    function renderProducts() {
+      const filtered = getFilteredProducts();
+      const desktopBody = document.getElementById('desktop-product-rows');
+      const mobileContainer = document.getElementById('mobile-product-cards');
+      const emptyState = document.getElementById('empty-state');
+
+      document.getElementById('catalog-count-badge').textContent = `${filtered.length} Products`;
+
+      if (filtered.length === 0) {
+        desktopBody.innerHTML = '';
+        mobileContainer.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      // Desktop Rows
+      desktopBody.innerHTML = filtered.map((p, index) => {
+        const qty = p.inStock ? (cart[p.id] || 0) : 0;
+        const rowTotal = qty * p.rate;
+        const disabledClass = !p.inStock ? 'opacity-60 bg-gray-50' : (qty > 0 ? 'bg-amber-50/60' : 'hover:bg-amber-50/30');
+
+        return `
+          <tr class="${disabledClass} transition">
+            <td class="py-3 px-4 text-center text-gray-500 font-medium">${index + 1}</td>
+            <td class="py-3 px-4">
+              <div class="font-bold text-gray-900">${escapeHtml(p.name)}</div>
+              ${!p.inStock ? '<span class="inline-block mt-0.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-red-100 text-red-700">Out of Stock</span>' : ''}
+            </td>
+            <td class="py-3 px-4">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-maroon-900">${escapeHtml(p.category)}</span>
+            </td>
+            <td class="py-3 px-4 text-gray-600">${escapeHtml(p.unit)}</td>
+            <td class="py-3 px-4 text-right font-bold text-maroon-900">₹${p.rate.toLocaleString('en-IN')}</td>
+            <td class="py-3 px-4">
+              ${p.inStock ? `
+                <div class="flex items-center justify-center gap-1">
+                  <button onclick="setCartQty(${p.id}, ${qty - 1})" class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold transition">-</button>
+                  <input type="number" min="0" value="${qty}" onchange="setCartQty(${p.id}, this.value)" class="w-14 h-8 text-center rounded-lg border border-gray-300 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500" />
+                  <button onclick="setCartQty(${p.id}, ${qty + 1})" class="w-8 h-8 rounded-lg bg-maroon-900 hover:bg-maroon-800 text-gold-300 font-bold transition">+</button>
+                </div>
+              ` : `<div class="text-center text-xs text-gray-400 font-semibold">Unavailable</div>`}
+            </td>
+            <td class="py-3 px-4 text-right font-extrabold ${rowTotal > 0 ? 'text-saffron-600' : 'text-gray-400'}">
+              ₹${rowTotal.toLocaleString('en-IN')}
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Mobile Cards
+      mobileContainer.innerHTML = filtered.map((p, index) => {
+        const qty = p.inStock ? (cart[p.id] || 0) : 0;
+        const rowTotal = qty * p.rate;
+
+        return `
+          <div class="rounded-2xl p-3.5 border shadow-sm transition ${!p.inStock ? 'bg-gray-50 border-gray-200 opacity-70' : (qty > 0 ? 'bg-amber-50/70 border-saffron-400' : 'bg-white border-amber-100')}">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5 mb-1">
+                  <span class="text-[10px] font-bold text-gray-400">#${index + 1}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-maroon-900">${escapeHtml(p.category)}</span>
+                  ${!p.inStock ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700 uppercase">Out of Stock</span>' : ''}
+                </div>
+                <h3 class="font-bold text-gray-900 text-sm leading-snug">${escapeHtml(p.name)}</h3>
+                <p class="text-xs text-gray-500 mt-0.5">${escapeHtml(p.unit)}</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="text-[10px] text-gray-400 uppercase font-semibold">Rate</p>
+                <p class="text-base font-extrabold text-maroon-900">₹${p.rate.toLocaleString('en-IN')}</p>
+              </div>
+            </div>
+
+            <div class="mt-3 pt-2.5 border-t border-gray-100 flex items-center justify-between gap-2">
+              ${p.inStock ? `
+                <div class="flex items-center gap-1.5">
+                  <button onclick="setCartQty(${p.id}, ${qty - 1})" class="w-9 h-9 rounded-xl bg-gray-100 active:bg-gray-200 text-gray-800 font-bold text-lg">-</button>
+                  <input type="number" min="0" value="${qty}" onchange="setCartQty(${p.id}, this.value)" class="w-14 h-9 text-center rounded-xl border border-gray-300 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500" />
+                  <button onclick="setCartQty(${p.id}, ${qty + 1})" class="w-9 h-9 rounded-xl bg-maroon-900 active:bg-maroon-800 text-gold-300 font-bold text-lg">+</button>
+                </div>
+              ` : `<span class="text-xs font-semibold text-red-600">Currently unavailable</span>`}
+
+              <div class="text-right">
+                <p class="text-[10px] text-gray-400 font-semibold uppercase">Total</p>
+                <p class="text-sm font-extrabold ${rowTotal > 0 ? 'text-saffron-600' : 'text-gray-400'}">₹${rowTotal.toLocaleString('en-IN')}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Generate next Invoice Number
+    function generateInvoiceNumber() {
+      let seq = parseInt(localStorage.getItem(STORAGE_KEYS.INVOICE_SEQ) || '1000', 10);
+      seq += 1;
+      localStorage.setItem(STORAGE_KEYS.INVOICE_SEQ, String(seq));
+      return `CF-${seq}`;
+    }
+
+    // Get Cart Items List
+    function getCartItems() {
+      const items = [];
+      Object.entries(cart).forEach(([id, qty]) => {
+        const prod = products.find(p => p.id === Number(id));
+        if (prod && prod.inStock && qty > 0) {
+          items.push({ ...prod, qty, amount: prod.rate * qty });
+        }
+      });
+      return items;
+    }
+
+    // Open Bill View
+    function openBillView() {
+      const items = getCartItems();
+      if (items.length === 0) {
+        showToast('Please select at least 1 product.', 'error');
+        return;
+      }
+
+      if (!currentInvoiceNo) {
+        currentInvoiceNo = generateInvoiceNumber();
+      }
+      const today = new Date().toLocaleDateString('en-IN');
+
+      document.getElementById('bill-invoice-no').textContent = currentInvoiceNo;
+      document.getElementById('bill-date').textContent = today;
+
+      const tbody = document.getElementById('bill-items-body');
+      let grandTotal = 0;
+      tbody.innerHTML = items.map((item, idx) => {
+        grandTotal += item.amount;
+        return `
+          <tr>
+            <td class="py-2.5 pr-2 text-gray-500">${idx + 1}</td>
+            <td class="py-2.5 px-2">
+              <div class="font-bold text-gray-900">${escapeHtml(item.name)}</div>
+              <div class="text-xs text-gray-500">${escapeHtml(item.unit)}</div>
+            </td>
+            <td class="py-2.5 px-2 text-center font-semibold">${item.qty}</td>
+            <td class="py-2.5 px-2 text-right text-gray-700">₹${item.rate.toLocaleString('en-IN')}</td>
+            <td class="py-2.5 pl-2 text-right font-bold text-gray-900">₹${item.amount.toLocaleString('en-IN')}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('bill-total-items').textContent = items.length;
+      document.getElementById('bill-grand-total').textContent = grandTotal.toLocaleString('en-IN');
+
+      syncCustomerDetailsToBill();
+      document.getElementById('bill-view').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    // Keep bill preview synced with customer detail inputs
+    function syncCustomerDetailsToBill() {
+      const name = document.getElementById('cust-name').value.trim();
+      const mobile = document.getElementById('cust-mobile').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+
+      document.getElementById('bill-cust-name').textContent = name || 'Walk-in Customer';
+      document.getElementById('bill-cust-mobile').textContent = mobile ? `+91 ${mobile}` : '-';
+      document.getElementById('bill-cust-address').textContent = address || '-';
+    }
+
+    // Send Formatted Bill to WhatsApp
+    function sendBillOnWhatsApp() {
+      const name = document.getElementById('cust-name').value.trim();
+      const mobile = document.getElementById('cust-mobile').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+
+      if (!name) {
+        showToast('Please enter your Name before sending on WhatsApp.', 'error');
+        document.getElementById('cust-name').focus();
+        return;
+      }
+      if (!/^\d{10}$/.test(mobile)) {
+        showToast('Please enter a valid 10-digit Mobile Number.', 'error');
+        document.getElementById('cust-mobile').focus();
+        return;
+      }
+
+      const items = getCartItems();
+      const grandTotal = items.reduce((sum, i) => sum + i.amount, 0);
+      const today = document.getElementById('bill-date').textContent;
+
+      let msg = `🎇 *${settings.shopName}* 🎇\n`;
+      msg += `📍 ${settings.address}\n`;
+      msg += `----------------------------\n`;
+      msg += `🧾 *Invoice No:* ${currentInvoiceNo}\n`;
+      msg += `📅 *Date:* ${today}\n`;
+      msg += `👤 *Customer:* ${name}\n`;
+      msg += `📞 *Mobile:* ${mobile}\n`;
+      if (address) msg += `🏠 *Address/Note:* ${address}\n`;
+      msg += `----------------------------\n`;
+      msg += `*Order Details:*\n`;
+      items.forEach((item, idx) => {
+        msg += `${idx + 1}. ${item.name} (${item.unit})\n   Qty: ${item.qty} x ₹${item.rate} = *₹${item.amount}*\n`;
+      });
+      msg += `----------------------------\n`;
+      msg += `💰 *GRAND TOTAL: ₹${grandTotal.toLocaleString('en-IN')}*\n`;
+      msg += `----------------------------\n`;
+      msg += `Thank you! Please confirm this order. 🙏`;
+
+      const shopPhone = settings.phone.replace(/\D/g, '');
+      const url = `https://wa.me/91${shopPhone}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    }
+
+    // ================= ADMIN PANEL LOGIC =================
+    function renderAdminProducts() {
+      document.getElementById('admin-prod-count').textContent = products.length;
+      const tbody = document.getElementById('admin-product-rows');
+      tbody.innerHTML = products.map(p => `
+        <tr class="hover:bg-gray-50">
+          <td class="py-2.5 px-3 font-semibold text-gray-900">${escapeHtml(p.name)}</td>
+          <td class="py-2.5 px-3 text-xs text-gray-600">${escapeHtml(p.category)}</td>
+          <td class="py-2.5 px-3 text-xs text-gray-600">${escapeHtml(p.unit)}</td>
+          <td class="py-2.5 px-3">
+            <input
+              type="number"
+              min="1"
+              value="${p.rate}"
+              onchange="quickUpdateRate(${p.id}, this.value)"
+              class="w-20 px-2 py-1 rounded-lg border border-gray-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-saffron-500"
+            />
+          </td>
+          <td class="py-2.5 px-3 text-center">
+            <button
+              onclick="toggleProductStock(${p.id})"
+              class="px-2.5 py-1 rounded-full text-[11px] font-bold transition ${p.inStock ? 'bg-green-100 text-green-800 hover:bg-green-200' : 'bg-red-100 text-red-700 hover:bg-red-200'}"
+            >
+              ${p.inStock ? 'In Stock' : 'Out of Stock'}
+            </button>
+          </td>
+          <td class="py-2.5 px-3 text-right whitespace-nowrap">
+            <button onclick="startEditProduct(${p.id})" class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg" title="Edit">
+              <i class="fa-solid fa-pen-to-square"></i>
+            </button>
+            <button onclick="deleteProduct(${p.id})" class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg ml-1" title="Delete">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function quickUpdateRate(id, val) {
+      const rate = parseInt(val, 10);
+      if (!rate || rate < 1) return;
+      const prod = products.find(p => p.id === id);
+      if (prod) {
+        prod.rate = rate;
+        saveProducts();
+        renderProducts();
+        updateStickyBar();
+        showToast(`Updated rate for ${prod.name} to ₹${rate}`);
+      }
+    }
+
+    function toggleProductStock(id) {
+      const prod = products.find(p => p.id === id);
+      if (prod) {
+        prod.inStock = !prod.inStock;
+        if (!prod.inStock) delete cart[id];
+        saveProducts();
+        renderAdminProducts();
+        renderProducts();
+        updateStickyBar();
+        showToast(`${prod.name} marked ${prod.inStock ? 'In Stock' : 'Out of Stock'}`, 'info');
+      }
+    }
+
+    function startEditProduct(id) {
+      const prod = products.find(p => p.id === id);
+      if (!prod) return;
+      document.getElementById('prod-edit-id').value = prod.id;
+      document.getElementById('prod-name').value = prod.name;
+      document.getElementById('prod-category').value = prod.category;
+      document.getElementById('prod-unit').value = prod.unit;
+      document.getElementById('prod-rate').value = prod.rate;
+      document.getElementById('prod-instock').checked = prod.inStock;
+
+      document.getElementById('product-form-title').innerHTML = `<i class="fa-solid fa-pen-to-square text-saffron-500"></i> Edit Product`;
+      document.getElementById('save-product-btn').textContent = 'Update';
+      document.getElementById('cancel-edit-product-btn').classList.remove('hidden');
+      document.getElementById('prod-name').focus();
+    }
+
+    function resetProductForm() {
+      document.getElementById('product-form').reset();
+      document.getElementById('prod-edit-id').value = '';
+      document.getElementById('prod-instock').checked = true;
+      document.getElementById('product-form-title').innerHTML = `<i class="fa-solid fa-plus-circle text-saffron-500"></i> Add New Product`;
+      document.getElementById('save-product-btn').textContent = 'Add';
+      document.getElementById('cancel-edit-product-btn').classList.add('hidden');
+    }
+
+    function deleteProduct(id) {
+      const prod = products.find(p => p.id === id);
+      if (!prod) return;
+      products = products.filter(p => p.id !== id);
+      delete cart[id];
+      saveProducts();
+      renderAdminProducts();
+      renderProducts();
+      updateStickyBar();
+      showToast(`Deleted "${prod.name}"`, 'info');
+    }
+
+    function loadSettingsIntoForm() {
+      document.getElementById('set-shop-name').value = settings.shopName;
+      document.getElementById('set-shop-address').value = settings.address;
+      document.getElementById('set-shop-phone').value = settings.phone;
+      document.getElementById('set-footer-note').value = settings.footerNote || '';
+      document.getElementById('set-admin-pin').value = settings.adminPin;
+    }
+
+    // Export JSON Backup
+    function exportBackup() {
+      const data = { settings, products };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `chandwadkar-fataka-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON exported!');
+    }
+
+    // Import JSON Backup
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed.products && Array.isArray(parsed.products)) {
+            products = parsed.products;
+            saveProducts();
+          }
+          if (parsed.settings && typeof parsed.settings === 'object') {
+            settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+            saveSettings();
+          }
+          renderShopInfo();
+          renderProducts();
+          renderAdminProducts();
+          loadSettingsIntoForm();
+          updateStickyBar();
+          showToast('Backup imported successfully!');
+        } catch (err) {
+          showToast('Invalid JSON backup file.', 'error');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    // HTML Escape Helper
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ================= EVENT LISTENERS =================
+    function bindEvents() {
+      // Search
+      const searchInput = document.getElementById('search-input');
+      const clearSearchBtn = document.getElementById('clear-search-btn');
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !searchQuery);
+        renderProducts();
+      });
+      clearSearchBtn.addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderProducts();
+      });
+
+      // Clear Cart
+      document.getElementById('clear-cart-btn').addEventListener('click', () => {
+        cart = {};
+        currentInvoiceNo = '';
+        renderProducts();
+        updateStickyBar();
+        showToast('Order cleared.', 'info');
+      });
+
+      // Finalize Order -> Open Bill
+      document.getElementById('finalize-order-btn').addEventListener('click', openBillView);
+
+      // Bill Actions
+      document.getElementById('bill-back-btn').addEventListener('click', () => {
+        document.getElementById('bill-view').classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      });
+      document.getElementById('print-bill-btn').addEventListener('click', () => {
+        syncCustomerDetailsToBill();
+        window.print();
+      });
+      document.getElementById('whatsapp-bill-btn').addEventListener('click', sendBillOnWhatsApp);
+      document.getElementById('bill-new-order-btn').addEventListener('click', () => {
+        cart = {};
+        currentInvoiceNo = '';
+        document.getElementById('cust-name').value = '';
+        document.getElementById('cust-mobile').value = '';
+        document.getElementById('cust-address').value = '';
+        document.getElementById('bill-view').classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+        renderProducts();
+        updateStickyBar();
+        showToast('Ready for new order!', 'info');
+      });
+
+      // Sync customer inputs to bill live
+      ['cust-name', 'cust-mobile', 'cust-address'].forEach(id => {
+        document.getElementById(id).addEventListener('input', syncCustomerDetailsToBill);
+      });
+
+      // Admin PIN Modal
+      document.getElementById('open-admin-btn').addEventListener('click', () => {
+        document.getElementById('admin-pin-input').value = '';
+        document.getElementById('pin-error-msg').classList.add('hidden');
+        document.getElementById('admin-pin-modal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
+      });
+      document.getElementById('close-pin-modal-btn').addEventListener('click', () => {
+        document.getElementById('admin-pin-modal').classList.add('hidden');
+      });
+      const verifyPin = () => {
+        const entered = document.getElementById('admin-pin-input').value.trim();
+        if (entered === String(settings.adminPin)) {
+          document.getElementById('admin-pin-modal').classList.add('hidden');
+          document.getElementById('admin-panel-modal').classList.remove('hidden');
+          document.body.classList.add('overflow-hidden');
+          renderAdminProducts();
+          loadSettingsIntoForm();
+        } else {
+          document.getElementById('pin-error-msg').classList.remove('hidden');
+        }
+      };
+      document.getElementById('submit-pin-btn').addEventListener('click', verifyPin);
+      document.getElementById('admin-pin-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') verifyPin();
+      });
+
+      // Close Admin Panel
+      document.getElementById('close-admin-btn').addEventListener('click', () => {
+        document.getElementById('admin-panel-modal').classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+        resetProductForm();
+      });
+
+      // Admin Tabs
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.tab;
+          document.querySelectorAll('.admin-tab-btn').forEach(b => {
+            b.className = 'admin-tab-btn px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-gray-500 hover:text-gray-800 flex items-center gap-2';
+          });
+          btn.className = 'admin-tab-btn px-4 py-3 text-sm font-bold border-b-2 border-maroon-900 text-maroon-900 flex items-center gap-2';
+
+          document.getElementById('tab-products').classList.toggle('hidden', tab !== 'products');
+          document.getElementById('tab-settings').classList.toggle('hidden', tab !== 'settings');
+        });
+      });
+
+      // Add / Edit Product Form Submit
+      document.getElementById('product-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('prod-edit-id').value;
+        const name = document.getElementById('prod-name').value.trim();
+        const category = document.getElementById('prod-category').value;
+        const unit = document.getElementById('prod-unit').value.trim();
+        const rate = parseInt(document.getElementById('prod-rate').value, 10);
+        const inStock = document.getElementById('prod-instock').checked;
+
+        if (!name || !unit || !rate || rate < 1) return;
+
+        if (editId) {
+          const prod = products.find(p => p.id === Number(editId));
+          if (prod) {
+            prod.name = name;
+            prod.category = category;
+            prod.unit = unit;
+            prod.rate = rate;
+            prod.inStock = inStock;
+            if (!inStock) delete cart[prod.id];
+            showToast(`Updated "${name}"`);
+          }
+        } else {
+          const newId = products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1;
+          products.unshift({ id: newId, name, category, unit, rate, inStock });
+          showToast(`Added "${name}"`);
+        }
+
+        saveProducts();
+        resetProductForm();
+        renderAdminProducts();
+        renderProducts();
+        updateStickyBar();
+      });
+
+      document.getElementById('cancel-edit-product-btn').addEventListener('click', resetProductForm);
+
+      // Export / Import JSON
+      document.getElementById('export-json-btn').addEventListener('click', exportBackup);
+      document.getElementById('import-json-input').addEventListener('change', importBackup);
+
+      // Save Shop Settings
+      document.getElementById('settings-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const phone = document.getElementById('set-shop-phone').value.replace(/\D/g, '');
+        if (phone.length !== 10) {
+          showToast('Please enter a valid 10-digit WhatsApp number.', 'error');
+          return;
+        }
+        settings.shopName = document.getElementById('set-shop-name').value.trim();
+        settings.address = document.getElementById('set-shop-address').value.trim();
+        settings.phone = phone;
+        settings.footerNote = document.getElementById('set-footer-note').value.trim();
+        settings.adminPin = document.getElementById('set-admin-pin').value.trim() || '1234';
+
+        saveSettings();
+        renderShopInfo();
+        showToast('Shop settings saved!');
+      });
+    }
+
+    // Initialize App
+    window.addEventListener('DOMContentLoaded', () => {
+      loadFromStorage();
+      renderShopInfo();
+      renderCategoryPills();
+      renderAdminCategoryOptions();
+      renderProducts();
+      updateStickyBar();
+      bindEvents();
+    });
+  </script>
+</body>
+</html>
