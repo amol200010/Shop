@@ -3,1813 +3,498 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>चांदवडकर फटाका | Chandwadkar Fataka - अस्सल दर्जेदार फटाके</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <title>चांदवडकर फटाका • Chandwadkar Fataka</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@500;700;800;900&display=swap');
-
+    :root {
+      --gold: #f5c542;
+      --gold-dark: #b88412;
+      --crimson: #6d0d1b;
+      --crimson-deep: #3d060e;
+      --bg: #fff8ee;
+      --card: #ffffff;
+      --ink: #231416;
+      --muted: #6e585a;
+      --border: #ead6be;
+      --ok: #157347;
+      --warn: #b45309;
+      --danger: #b91c1c;
+    }
+    * { box-sizing: border-box; }
     body {
-      font-family: 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, sans-serif;
-      background: #fdf8f2;
-      color: #1f2937;
-      overflow-x: hidden;
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 92px;
+    }
+    header {
+      background: linear-gradient(135deg, var(--crimson-deep), var(--crimson));
+      color: #fff;
+      border-bottom: 3px solid var(--gold);
+      padding: 14px 16px;
+    }
+    .hdr-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand h1 { margin: 0; font-size: 1.25rem; color: var(--gold); }
+    .brand p { margin: 2px 0 0; font-size: 0.85rem; opacity: 0.92; }
+    .hdr-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(245,197,66,0.45);
+    }
+    button, input, select, textarea {
+      font: inherit;
+    }
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    .btn-gold { background: var(--gold); color: #261404; }
+    .btn-outline { background: transparent; color: #fff; border-color: rgba(245,197,66,0.6); }
+    .btn-dark { background: var(--crimson); color: #fff; }
+    .btn-soft { background: #f4e6d2; color: var(--ink); border-color: var(--border); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .wrap { max-width: 1120px; margin: 16px auto; padding: 0 14px; }
+    .banner {
+      background: linear-gradient(90deg, #4b0913, #871627);
+      color: #fff;
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .banner strong { color: var(--gold); }
+
+    .toolbar {
+      margin: 14px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .toolbar input[type="search"] {
+      flex: 1 1 220px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .cat-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .cat-btn.active { background: var(--crimson); color: var(--gold); border-color: var(--crimson); font-weight: 700; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card.oos { opacity: 0.72; }
+    .thumb {
+      height: 135px;
+      background: #2b090f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .badge-oos {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.74rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .card-body { padding: 11px 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .cat-tag { font-size: 0.74rem; color: var(--muted); }
+    .title { font-weight: 700; font-size: 0.98rem; }
+    .price { font-weight: 800; color: var(--crimson); font-size: 1.05rem; }
+    .qty-row { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .stepper { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .stepper button { width: 32px; height: 32px; border: 0; background: #f7ece0; font-weight: 700; cursor: pointer; }
+    .stepper span { min-width: 30px; text-align: center; font-weight: 700; }
+
+    .sticky-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: #26070c;
+      color: #fff;
+      border-top: 2px solid var(--gold);
+      padding: 10px 14px;
+      z-index: 20;
+    }
+    .sticky-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
 
-    .royal-gold-header {
-      background: linear-gradient(125deg, #22060a 0%, #4b0d16 34%, #7c4a0c 72%, #b47b14 100%);
-      border-bottom: 2px solid rgba(253, 224, 71, 0.55);
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.62);
+      display: none;
+      z-index: 50;
+      overflow: auto;
+      padding: 18px;
     }
-
-    .royal-hero {
-      background: linear-gradient(135deg, #2a060d 0%, #5c0e1c 42%, #854d0e 85%, #b45309 100%);
-      border: 1px solid rgba(253, 224, 71, 0.4);
+    .overlay.open { display: block; }
+    .panel {
+      max-width: 980px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 14px;
+      border: 2px solid var(--gold);
+      padding: 18px;
     }
-
-    .gold-shimmer-text {
-      background: linear-gradient(90deg, #fef08a 0%, #fbbf24 45%, #fef9c3 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .panel-hdr { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border); background: #faf3e8; cursor: pointer; font-weight: 600; }
+    .tab.active { background: var(--crimson); color: var(--gold); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border: 1px solid var(--border); padding: 8px; text-align: left; }
+    th { background: #fdf3e4; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .form-grid input, .form-grid select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
     }
-
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    @media print {
-      body * { visibility: hidden !important; }
-      #print-invoice-area, #print-invoice-area * { visibility: visible !important; }
-      #print-invoice-area {
-        position: fixed;
-        inset: 0;
-        width: 100%;
-        background: #ffffff !important;
-        padding: 20px;
-      }
-    }
+    .box { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; background: #fffcf7; }
+    .msg-ok { color: var(--ok); font-weight: 700; }
+    .msg-warn { color: var(--warn); font-weight: 700; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col pb-28">
-  <!-- Royal Golden Header -->
-  <header class="sticky top-0 z-40 royal-gold-header text-white shadow-2xl">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <!-- Custom Circular SVG Fireworks Emblem -->
-        <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-amber-200 via-yellow-400 to-amber-700 p-0.5 shadow-lg shrink-0">
-          <div class="w-full h-full rounded-full bg-[#24070c] flex items-center justify-center">
-            <svg viewBox="0 0 120 120" class="w-12 h-12" aria-label="Chandwadkar Fataka Emblem">
-              <defs>
-                <radialGradient id="royalSpark" cx="50%" cy="45%" r="60%">
-                  <stop offset="0%" stop-color="#fef9c3" />
-                  <stop offset="55%" stop-color="#facc15" />
-                  <stop offset="100%" stop-color="#d97706" />
-                </radialGradient>
-              </defs>
-              <circle cx="60" cy="60" r="54" fill="none" stroke="url(#royalSpark)" stroke-width="3" stroke-dasharray="6 4" />
-              <circle cx="60" cy="60" r="46" fill="#320911" stroke="#fde047" stroke-width="1.4" />
-              <g stroke="url(#royalSpark)" stroke-width="2.4" stroke-linecap="round">
-                <line x1="60" y1="14" x2="60" y2="26" />
-                <line x1="60" y1="94" x2="60" y2="106" />
-                <line x1="14" y1="60" x2="26" y2="60" />
-                <line x1="94" y1="60" x2="106" y2="60" />
-                <line x1="27" y1="27" x2="36" y2="36" />
-                <line x1="84" y1="84" x2="93" y2="93" />
-                <line x1="93" y1="27" x2="84" y2="36" />
-                <line x1="36" y1="84" x2="27" y2="93" />
-              </g>
-              <path d="M45 72 Q60 44 75 72 Z" fill="url(#royalSpark)" />
-              <circle cx="60" cy="50" r="5" fill="#fef08a" />
-              <text x="60" y="90" text-anchor="middle" fill="#fef08a" font-size="13" font-weight="900" font-family="Inter, sans-serif">CF</text>
-            </svg>
-          </div>
-        </div>
-
-        <div class="min-w-0">
-          <h1 id="hdr-marathi-title" class="text-xl sm:text-2xl font-black tracking-tight gold-shimmer-text leading-tight truncate">
-            चांदवडकर फटाका
-          </h1>
-          <p id="hdr-sub-meta" class="text-[11px] sm:text-xs text-amber-100/95 truncate">
-            Chandwadkar Fataka • Nashik | Nashik, Maharashtra | +919999999999
-          </p>
+<body>
+  <header>
+    <div class="hdr-inner">
+      <div class="brand">
+        <svg width="46" height="46" viewBox="0 0 48 48" aria-label="CF Logo">
+          <circle cx="24" cy="24" r="22" fill="#3d060e" stroke="#f5c542" stroke-width="2.5"/>
+          <text x="24" y="29" text-anchor="middle" fill="#f5c542" font-size="16" font-weight="800">CF</text>
+        </svg>
+        <div>
+          <h1>चांदवडकर फटाका</h1>
+          <p>Chandwadkar Fataka • Nashik, Maharashtra</p>
         </div>
       </div>
-
-      <div class="flex items-center gap-2 flex-wrap">
-        <button id="btn-retail" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 border shadow">
-          <i class="fa-solid fa-store"></i>
-          <span>Retail (Open)</span>
-        </button>
-        <button id="btn-wholesale" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 border shadow">
-          <i class="fa-solid fa-key"></i>
-          <span>Wholesale (PIN)</span>
-        </button>
-        <button id="btn-admin" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#1f070b] hover:bg-[#330b12] text-amber-300 border border-amber-300/60 shadow transition flex items-center gap-1.5">
-          <i class="fa-solid fa-user-shield"></i>
-          <span>Owner / Admin</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Active Wholesale Session Countdown Banner -->
-    <div id="ws-session-banner" class="hidden bg-emerald-950/95 border-t border-amber-300/40 text-amber-50 px-3 sm:px-6 py-1.5">
-      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex items-center gap-2 font-semibold">
-          <i class="fa-solid fa-lock-open text-amber-300"></i>
-          <span>Wholesale unlocked for: <strong id="ws-customer-name" class="text-amber-300"></strong></span>
-          <span id="ws-one-time-badge" class="hidden px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[10px]">ONE-TIME</span>
-        </div>
-        <div class="flex items-center gap-3">
-          <span>Expires in: <strong id="ws-countdown" class="font-mono text-amber-300"></strong></span>
-          <button id="ws-lock-btn" type="button" class="px-2.5 py-0.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 border border-amber-300/40 font-bold">
-            Lock Now
-          </button>
-        </div>
+      <div class="hdr-actions">
+        <span id="syncBadge" class="pill">Local Cache</span>
+        <span id="modeBadge" class="pill">Mode: Retail</span>
+        <button class="btn btn-gold" onclick="openWholesaleModal()">Wholesale PIN</button>
+        <button class="btn btn-outline" onclick="openAdminGate()">Owner / Admin</button>
       </div>
     </div>
   </header>
 
-  <!-- VIEW 1: MAIN STOREFRONT -->
-  <main id="storefront-view" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-5">
-    <!-- Royal Festive Hero Banner -->
-    <section class="relative overflow-hidden rounded-3xl royal-hero text-white p-5 sm:p-8 shadow-xl">
-      <div class="absolute -right-12 -top-12 w-60 h-60 rounded-full bg-amber-300/20 blur-2xl pointer-events-none"></div>
-      <div class="absolute left-1/3 -bottom-16 w-64 h-64 rounded-full bg-yellow-400/15 blur-2xl pointer-events-none"></div>
-
-      <div class="relative space-y-3.5 max-w-4xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 text-xs font-bold">
-          <i class="fa-solid fa-crown"></i>
-          <span>Royal Festive Collection • Nashik</span>
-        </div>
-
-        <h2 class="text-xl sm:text-3xl font-black tracking-tight leading-snug gold-shimmer-text">
-          अस्सल दर्जेदार फटाके • होलसेल आणि रिटेल दर
-        </h2>
-
-        <p class="text-xs sm:text-sm text-amber-50/90 leading-relaxed">
-          Select your favorite fireworks below, enter your name, and click "Order Final &amp; Bill" to preview, print, or WhatsApp your bill request for Owner approval.
-        </p>
-
-        <div class="flex flex-wrap items-center gap-2 pt-1">
-          <span class="px-3 py-1.5 rounded-full bg-black/25 border border-amber-300/35 text-xs font-bold text-amber-200 flex items-center gap-1.5">
-            <i class="fa-solid fa-certificate text-amber-300"></i>100% Genuine Quality
-          </span>
-          <span class="px-3 py-1.5 rounded-full bg-black/25 border border-amber-300/35 text-xs font-bold text-amber-100 flex items-center gap-1.5">
-            <i class="fa-solid fa-industry text-amber-300"></i>Direct Factory Rates
-          </span>
-          <span class="px-3 py-1.5 rounded-full bg-black/25 border border-amber-300/35 text-xs font-bold text-emerald-200 flex items-center gap-1.5">
-            <i class="fa-brands fa-whatsapp text-emerald-300"></i>Instant WhatsApp Bill
-          </span>
-          <span class="px-3 py-1.5 rounded-full bg-black/25 border border-amber-300/35 text-xs font-bold text-amber-200 flex items-center gap-1.5">
-            <i class="fa-solid fa-key text-amber-300"></i>Wholesale PIN Access
-          </span>
-        </div>
+  <main class="wrap">
+    <section class="banner">
+      <div>
+        <strong>अस्सल दर्जेदार फटाके</strong> — Retail खुला आहे; Wholesale साठी ग्राहक-निहाय PIN वापरा.
+        <div id="wholesaleStatus" style="font-size:0.85rem; margin-top:3px;"></div>
       </div>
+      <button id="exitWholesaleBtn" class="btn btn-soft" style="display:none;" onclick="exitWholesale()">Retail वर जा</button>
     </section>
 
-    <!-- Mode Info Strip + Count -->
-    <div class="flex flex-wrap items-center justify-between gap-2 bg-amber-50 border border-amber-300/70 rounded-2xl px-4 py-2.5 text-xs sm:text-sm">
-      <div id="mode-info-strip" class="flex items-center gap-2 text-amber-950 font-semibold">
-        <i class="fa-solid fa-circle-info text-amber-600"></i>
-        <span>Retail Mode: Select quantities and click "Order Final &amp; Bill".</span>
-      </div>
-      <span id="catalog-count-badge" class="px-3 py-1 rounded-full bg-white border border-amber-300 text-xs font-extrabold text-slate-900">
-        8 Products
-      </span>
+    <div class="toolbar">
+      <input id="searchInput" type="search" placeholder="फटाका शोधा (Sparklers, Chakkar, Shots...)" oninput="renderCatalog()" />
+      <button id="inStockBtn" class="cat-btn" onclick="toggleInStockOnly()">In Stock Only</button>
+      <div id="categoryBar" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
     </div>
 
-    <!-- Search, Customer Name, Clear & Categories -->
-    <section class="bg-white rounded-2xl border border-amber-200 shadow-sm p-3.5 sm:p-4 space-y-3">
-      <div class="flex flex-col sm:flex-row gap-2.5">
-        <div class="relative flex-1">
-          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
-          <input id="search-input" type="text" placeholder="Search sparklers, rockets, flower pots..." class="w-full pl-10 pr-3 py-2.5 rounded-xl border border-gray-200 focus:border-amber-500 focus:outline-none text-sm" />
-        </div>
-        <input id="customer-name-input" type="text" placeholder="Customer Name (for bill)" class="sm:w-64 px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-amber-500 focus:outline-none text-sm" />
-        <button id="clear-cart-btn" type="button" class="hidden px-4 py-2.5 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 text-sm font-bold transition flex items-center justify-center gap-2 shrink-0">
-          <i class="fa-solid fa-trash-can"></i><span>Clear Order</span>
-        </button>
-      </div>
-
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-        <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 flex-1"></div>
-        <button id="stock-only-btn" type="button" aria-pressed="false" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-emerald-800 border border-emerald-300 hover:bg-emerald-50 transition flex items-center justify-center gap-1.5">
-          <i class="fa-solid fa-circle-check"></i><span>In Stock Only</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- Product Grid -->
-    <section>
-      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
-      <div id="empty-state" class="hidden bg-white rounded-2xl border border-amber-200 p-10 text-center space-y-2">
-        <p class="text-4xl">🎆</p>
-        <h3 class="font-extrabold text-gray-900">No matching fireworks found</h3>
-        <p class="text-sm text-gray-500">Try clearing your search, switching categories, or turning off In Stock Only.</p>
-      </div>
-    </section>
-
-    <!-- Customer Bill Preview (Approval-Gated) -->
-    <section id="invoice-section" class="bg-white rounded-2xl border border-amber-300 shadow-md p-4 sm:p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-3">
-        <div>
-          <h3 class="text-lg font-black text-gray-900 flex items-center gap-2">
-            <i class="fa-solid fa-receipt text-amber-600"></i>
-            <span>Customer Bill Preview</span>
-          </h3>
-          <p class="text-xs text-gray-500">Submitted bills go to Owner <strong>Pending Approvals</strong> first; date-wise folders are owner-only.</p>
-        </div>
-        <div class="flex items-center gap-2 flex-wrap">
-          <button id="whatsapp-bill-btn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow transition flex items-center gap-2">
-            <i class="fa-brands fa-whatsapp"></i><span>WhatsApp Share</span>
-          </button>
-          <button id="print-bill-btn" type="button" class="px-4 py-2.5 rounded-xl bg-[#2a060d] hover:bg-[#460b16] text-amber-300 font-extrabold text-sm shadow transition flex items-center gap-2">
-            <i class="fa-solid fa-print"></i><span>Print</span>
-          </button>
-        </div>
-      </div>
-      <div id="print-invoice-area">
-        <div id="invoice-preview" class="text-sm text-gray-600">
-          Select item quantities above to preview your bill request.
-        </div>
-      </div>
-    </section>
+    <div id="catalogGrid" class="grid"></div>
   </main>
 
-  <!-- VIEW 2: SEPARATE FULL-PAGE OWNER / ADMIN WORKSPACE -->
-  <section id="admin-view" class="hidden flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-5">
-    <div class="royal-gold-header text-white rounded-3xl px-5 py-4 flex flex-wrap items-center justify-between gap-3 shadow-xl">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-amber-400/20 border border-amber-300/50 flex items-center justify-center text-amber-300 text-xl">
-          <i class="fa-solid fa-user-shield"></i>
-        </div>
-        <div>
-          <h2 class="text-lg sm:text-xl font-black gold-shimmer-text">Owner / Admin Workspace</h2>
-          <p class="text-xs text-amber-100/90">Pending Approvals, Date-wise Bills, Products &amp; Rates, Categories, Wholesale PINs &amp; Shop Backup</p>
-        </div>
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div>
+        <strong id="cartSummary">0 items • ₹0</strong>
+        <div style="font-size:0.78rem; opacity:0.85;">Order submit केल्यावर Owner approval नंतरच folder मध्ये bill save होईल.</div>
       </div>
-      <div class="flex items-center gap-2">
-        <button id="back-to-store-btn" type="button" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#22060a] font-extrabold text-xs sm:text-sm shadow">
-          <i class="fa-solid fa-arrow-left mr-1"></i>Back to Storefront
-        </button>
-        <button id="lock-admin-btn" type="button" class="px-4 py-2 rounded-xl bg-black/35 hover:bg-black/50 text-amber-200 border border-amber-300/40 font-extrabold text-xs sm:text-sm">
-          <i class="fa-solid fa-lock mr-1"></i>Lock Admin
-        </button>
-      </div>
+      <button id="submitOrderBtn" class="btn btn-gold" disabled onclick="openOrderModal()">Order पाठवा (Approval साठी)</button>
     </div>
+  </div>
 
-    <div class="bg-white rounded-3xl border border-amber-200 shadow-lg overflow-hidden">
-      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar px-4 py-3 bg-amber-50/70 border-b border-amber-200">
-        <button type="button" data-admin-tab="approvals" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5">
-          <span>Pending Approvals</span>
-          <span id="pending-count-badge" class="px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[10px] font-black">0</span>
-        </button>
-        <button type="button" data-admin-tab="bills" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap">Date-wise Bills</button>
-        <button type="button" data-admin-tab="products" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap">Products &amp; Rates</button>
-        <button type="button" data-admin-tab="categories" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap">Categories</button>
-        <button type="button" data-admin-tab="pins" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap">Wholesale PINs</button>
-        <button type="button" data-admin-tab="settings" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap">Shop &amp; Backup</button>
+  <!-- Order Modal -->
+  <div id="orderModal" class="overlay">
+    <div class="panel" style="max-width:560px;">
+      <div class="panel-hdr">
+        <h3 style="margin:0;">Order Approval साठी पाठवा</h3>
+        <button class="btn btn-soft" onclick="closeModal('orderModal')">बंद करा</button>
+      </div>
+      <div class="form-grid">
+        <input id="custName" placeholder="ग्राहकाचे नाव *" />
+        <input id="custPhone" placeholder="मोबाईल नंबर *" />
+      </div>
+      <div id="orderItemsPreview" class="box"></div>
+      <button class="btn btn-dark" onclick="submitOrderForApproval()">Pending Approval मध्ये पाठवा</button>
+    </div>
+  </div>
+
+  <!-- Wholesale Modal -->
+  <div id="wholesaleModal" class="overlay">
+    <div class="panel" style="max-width:440px;">
+      <div class="panel-hdr">
+        <h3 style="margin:0;">Wholesale PIN Login</h3>
+        <button class="btn btn-soft" onclick="closeModal('wholesaleModal')">बंद करा</button>
+      </div>
+      <input id="wholesalePinInput" placeholder="Customer PIN टाका (उदा. WS101)" style="width:100%; padding:9px; border:1px solid var(--border); border-radius:8px; margin-bottom:10px;" />
+      <button class="btn btn-dark" onclick="verifyWholesalePin()">Unlock Wholesale Rates</button>
+      <p id="wholesaleMsg" style="margin-top:8px;"></p>
+    </div>
+  </div>
+
+  <!-- Admin PIN Gate -->
+  <div id="adminGateModal" class="overlay">
+    <div class="panel" style="max-width:400px;">
+      <div class="panel-hdr">
+        <h3 style="margin:0;">Owner / Admin Login</h3>
+        <button class="btn btn-soft" onclick="closeModal('adminGateModal')">बंद करा</button>
+      </div>
+      <input id="adminPinInput" type="password" placeholder="Admin PIN (Default: 1234)" style="width:100%; padding:9px; border:1px solid var(--border); border-radius:8px; margin-bottom:10px;" />
+      <button class="btn btn-dark" onclick="verifyAdminPin()">Open Admin Panel</button>
+      <p id="adminGateMsg" style="margin-top:8px;"></p>
+    </div>
+  </div>
+
+  <!-- Full-Page Admin Workspace -->
+  <div id="adminModal" class="overlay">
+    <div class="panel">
+      <div class="panel-hdr">
+        <h2 style="margin:0;">Owner / Admin Workspace</h2>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-soft" onclick="openCloudModal()">Cloud Sync Setup</button>
+          <button class="btn btn-danger" onclick="closeModal('adminModal')">Exit Admin</button>
+        </div>
       </div>
 
-      <div class="p-4 sm:p-6 space-y-5">
-        <!-- Pending Approvals -->
-        <div id="admin-tab-approvals" class="admin-tab-pane space-y-4">
-          <div>
-            <h3 class="font-black text-slate-900 text-base">Pending Bill Approvals</h3>
-            <p class="text-xs text-gray-500">Approve a bill request to archive it into its YYYY-MM-DD folder.</p>
+      <div class="tabs">
+        <button class="tab active" data-tab="products" onclick="switchAdminTab('products')">Products & Rates</button>
+        <button class="tab" data-tab="approvals" onclick="switchAdminTab('approvals')">Pending Approvals (<span id="pendingCount">0</span>)</button>
+        <button class="tab" data-tab="bills" onclick="switchAdminTab('bills')">Date-wise Bills</button>
+        <button class="tab" data-tab="pins" onclick="switchAdminTab('pins')">Wholesale PINs</button>
+      </div>
+
+      <div id="tab-products">
+        <form id="prodForm" class="box" onsubmit="saveProduct(event)">
+          <input type="hidden" id="editProdId" />
+          <div class="form-grid">
+            <input id="prodName" placeholder="Product नाव *" required />
+            <input id="prodCat" list="catList" placeholder="Category *" required />
+            <datalist id="catList"></datalist>
+            <input id="prodRetail" type="number" min="0" placeholder="Retail Rate (₹) *" required />
+            <input id="prodWholesale" type="number" min="0" placeholder="Wholesale Rate (₹) *" required />
+            <input id="prodPhotoFile" type="file" accept="image/*" onchange="handlePhotoUpload(event)" />
           </div>
-          <div id="admin-pending-list" class="space-y-3"></div>
-        </div>
-
-        <!-- Date-wise Bills (Owner Only) -->
-        <div id="admin-tab-bills" class="admin-tab-pane hidden space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="font-black text-slate-900 text-base">Date-wise Bills (Owner Only)</h3>
-            <span class="text-xs font-semibold text-gray-500">Approved bills grouped by YYYY-MM-DD</span>
-          </div>
-          <div id="admin-bills-folders" class="space-y-3"></div>
-        </div>
-
-        <!-- Products & Rates -->
-        <div id="admin-tab-products" class="admin-tab-pane hidden space-y-5">
-          <form id="product-form" class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <h4 id="prod-form-title" class="font-black text-slate-900">Add New Product</h4>
-              <button id="cancel-edit-prod-btn" type="button" class="hidden px-3 py-1 rounded-lg bg-red-50 text-red-700 border border-red-200 text-xs font-bold hover:bg-red-100">
-                Cancel Edit
-              </button>
-            </div>
-            <input id="prod-edit-id" type="hidden" />
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              <input id="prod-name" type="text" required placeholder="Product Name" class="px-3 py-2 rounded-xl border border-gray-300 text-sm bg-white" />
-              <select id="prod-category" class="px-3 py-2 rounded-xl border border-gray-300 text-sm bg-white"></select>
-              <input id="prod-retail" type="number" min="0" required placeholder="Retail Rate (₹)" class="px-3 py-2 rounded-xl border border-gray-300 text-sm bg-white" />
-              <input id="prod-wholesale" type="number" min="0" required placeholder="Wholesale Rate (₹)" class="px-3 py-2 rounded-xl border border-gray-300 text-sm bg-white" />
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
-              <div class="sm:col-span-2 flex items-center gap-3">
-                <div id="prod-photo-preview-wrap" class="hidden w-14 h-14 rounded-xl border border-amber-300 bg-white overflow-hidden shrink-0 relative">
-                  <img id="prod-photo-preview" src="" alt="Preview" class="w-full h-full object-cover" />
-                  <button id="clear-prod-photo-btn" type="button" title="Remove photo" class="absolute top-0 right-0 bg-red-600 text-white text-[10px] px-1 rounded-bl">×</button>
-                </div>
-                <div class="flex-1">
-                  <label class="block text-xs font-bold text-gray-700 mb-1">Product Photo (auto-compressed JPEG, optional when editing)</label>
-                  <input id="prod-photo" type="file" accept="image/*" class="w-full text-xs text-gray-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:font-bold file:bg-[#2a060d] file:text-amber-300" />
-                </div>
-              </div>
-              <div class="flex items-center justify-between gap-3">
-                <label class="inline-flex items-center gap-2 text-sm font-bold text-gray-800 cursor-pointer">
-                  <input id="prod-instock" type="checkbox" checked class="w-4 h-4 accent-emerald-600" />
-                  <span>In Stock</span>
-                </label>
-                <button id="prod-submit-btn" type="submit" class="px-5 py-2.5 rounded-xl bg-[#2a060d] hover:bg-[#460b16] text-amber-300 font-extrabold text-sm shadow">
-                  Save Product
-                </button>
-              </div>
-            </div>
-          </form>
-
-          <div class="overflow-x-auto border border-gray-200 rounded-2xl">
-            <table class="w-full text-sm text-left">
-              <thead class="bg-gray-50 text-xs uppercase text-gray-600 border-b">
-                <tr>
-                  <th class="py-2.5 px-3">Product</th>
-                  <th class="py-2.5 px-3">Category</th>
-                  <th class="py-2.5 px-3 text-right">Retail</th>
-                  <th class="py-2.5 px-3 text-right">Wholesale</th>
-                  <th class="py-2.5 px-3 text-right">Stock &amp; Actions</th>
-                </tr>
-              </thead>
-              <tbody id="admin-product-rows" class="divide-y divide-gray-100"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Categories -->
-        <div id="admin-tab-categories" class="admin-tab-pane hidden space-y-4">
-          <form id="category-form" class="flex flex-col sm:flex-row gap-2.5">
-            <input id="new-category-input" type="text" required placeholder="New category name (e.g. Bombs / सुतळी बॉम्ब)" class="flex-1 px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm" />
-            <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-sm">
-              Add Category
-            </button>
-          </form>
-          <div id="admin-category-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-        </div>
-
-        <!-- Wholesale PINs -->
-        <div id="admin-tab-pins" class="admin-tab-pane hidden space-y-4">
-          <form id="ws-pin-form" class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">Customer / Dealer Name</label>
-              <input id="ws-cust-name" type="text" required placeholder="e.g. Rajesh Traders" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm bg-white" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">PIN (4-6 digits)</label>
-              <div class="flex gap-1.5">
-                <input id="ws-pin-code" type="text" required minlength="4" maxlength="6" placeholder="4821" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm bg-white font-mono" />
-                <button id="gen-pin-btn" type="button" class="px-2.5 py-2 rounded-xl bg-[#2a060d] text-amber-300 text-xs font-bold">Auto</button>
-              </div>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">Validity</label>
-              <select id="ws-expiry-hours" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm bg-white">
-                <option value="1">1 Hour</option>
-                <option value="6">6 Hours</option>
-                <option value="24" selected>24 Hours</option>
-                <option value="72">3 Days</option>
-                <option value="168">7 Days</option>
-              </select>
-            </div>
-            <label class="inline-flex items-center gap-2 text-xs font-extrabold text-gray-800 pb-2 cursor-pointer">
-              <input id="ws-one-time" type="checkbox" class="w-4 h-4 accent-amber-600" />
-              <span>One-Time Use</span>
+          <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;">
+            <label style="display:inline-flex; gap:6px; align-items:center;">
+              <input id="prodInStock" type="checkbox" checked /> In Stock
             </label>
-            <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm shadow">
-              Generate PIN
-            </button>
-          </form>
-          <div id="admin-ws-pin-list" class="space-y-2.5"></div>
-        </div>
-
-        <!-- Shop & Backup -->
-        <div id="admin-tab-settings" class="admin-tab-pane hidden space-y-4">
-          <form id="settings-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 bg-gray-50 p-4 rounded-2xl border border-gray-200">
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">Marathi Title</label>
-              <input id="cfg-marathi" type="text" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm bg-white" />
+            <div style="display:flex; gap:8px;">
+              <button type="submit" class="btn btn-dark">Save Product</button>
+              <button type="button" class="btn btn-soft" onclick="resetProdForm()">Clear</button>
             </div>
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">English Shop Name</label>
-              <input id="cfg-shop" type="text" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm bg-white" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">Address</label>
-              <input id="cfg-address" type="text" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm bg-white" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">WhatsApp Number</label>
-              <input id="cfg-whatsapp" type="text" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm bg-white" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">Admin PIN</label>
-              <input id="cfg-admin-pin" type="text" minlength="4" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm bg-white font-mono" />
-            </div>
-            <div class="flex items-end">
-              <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-[#2a060d] hover:bg-[#460b16] text-amber-300 font-extrabold text-sm">
-                Save Settings
-              </button>
-            </div>
-          </form>
-
-          <div class="flex flex-wrap gap-2.5">
-            <button id="copy-json-btn" type="button" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-extrabold">
-              Copy JSON
-            </button>
-            <button id="export-json-btn" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold">
-              Export JSON Backup
-            </button>
-            <label class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
-              Import JSON Backup
-              <input id="import-json-input" type="file" accept="application/json" class="hidden" />
-            </label>
-            <button id="reset-demo-btn" type="button" class="px-4 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-extrabold">
-              Reset Demo Data
-            </button>
           </div>
-        </div>
+          <div id="prodPhotoPreview" style="margin-top:8px; font-size:0.82rem; color:var(--muted);"></div>
+        </form>
+        <div id="adminProdTable"></div>
       </div>
-    </div>
-  </section>
 
-  <!-- PIN Modal -->
-  <div id="pin-modal" class="fixed inset-0 z-50 hidden bg-black/65 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl border border-amber-300 shadow-2xl w-full max-w-sm p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 id="pin-modal-title" class="font-black text-lg text-slate-900">Enter PIN</h3>
-        <button id="pin-modal-close" type="button" class="text-gray-400 hover:text-gray-700">
-          <i class="fa-solid fa-xmark text-lg"></i>
-        </button>
-      </div>
-      <p id="pin-modal-desc" class="text-xs text-gray-500"></p>
-      <input id="pin-modal-input" type="password" inputmode="numeric" maxlength="6" placeholder="Enter PIN" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-amber-500 focus:outline-none text-center font-mono text-lg tracking-widest" />
-      <p id="pin-modal-error" class="hidden text-xs font-bold text-red-600"></p>
-      <div class="flex justify-end gap-2">
-        <button id="pin-modal-cancel" type="button" class="px-4 py-2 rounded-xl border border-gray-200 text-sm font-bold text-gray-700">Cancel</button>
-        <button id="pin-modal-submit" type="button" class="px-5 py-2 rounded-xl bg-[#2a060d] hover:bg-[#460b16] text-amber-300 text-sm font-extrabold">Unlock</button>
-      </div>
+      <div id="tab-approvals" style="display:none;"></div>
+      <div id="tab-bills" style="display:none;"></div>
+      <div id="tab-pins" style="display:none;"></div>
     </div>
   </div>
 
-  <!-- Approval Confirmation Modal -->
-  <div id="approval-modal" class="fixed inset-0 z-50 hidden bg-black/65 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl border border-amber-300 shadow-2xl w-full max-w-lg p-5 sm:p-6 space-y-4">
-      <div class="flex items-start justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl">
-            <i class="fa-solid fa-hourglass-half"></i>
-          </div>
-          <div>
-            <h3 class="font-black text-lg text-slate-900">Sent for Owner Approval</h3>
-            <p class="text-xs text-gray-500">Saved to Pending Approvals; folder archiving happens after Owner approval.</p>
-          </div>
-        </div>
-        <button id="approval-modal-close" type="button" class="text-gray-400 hover:text-gray-700">
-          <i class="fa-solid fa-xmark text-lg"></i>
-        </button>
+  <!-- Cloud Sync Setup Modal -->
+  <div id="cloudModal" class="overlay">
+    <div class="panel" style="max-width:560px;">
+      <div class="panel-hdr">
+        <h3 style="margin:0;">Firebase Cloud Sync Setup</h3>
+        <button class="btn btn-soft" onclick="closeModal('cloudModal')">बंद करा</button>
       </div>
-      <div id="approval-modal-summary" class="bg-amber-50/70 border border-amber-200 rounded-2xl p-3.5 text-xs space-y-1.5 max-h-60 overflow-y-auto"></div>
-      <div class="flex flex-wrap justify-end gap-2">
-        <button id="approval-wa-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
-          <i class="fa-brands fa-whatsapp"></i><span>Notify Owner on WhatsApp</span>
-        </button>
-        <button id="approval-print-btn" type="button" class="px-4 py-2 rounded-xl bg-[#2a060d] hover:bg-[#460b16] text-amber-300 text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
-          <i class="fa-solid fa-print"></i><span>Print Request</span>
-        </button>
-        <button id="approval-done-btn" type="button" class="px-4 py-2 rounded-xl border border-gray-200 text-xs sm:text-sm font-bold text-gray-700">
-          Done
-        </button>
+      <p style="font-size:0.88rem; color:var(--muted);">
+        Firebase Web Config JSON येथे paste करा (collection: <code>chandwadkar_v5</code>). Save केल्यावर सर्व phones वर live sync सुरू होईल.
+      </p>
+      <textarea id="firebaseConfigInput" rows="7" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'></textarea>
+      <div style="display:flex; gap:8px; margin-top:10px;">
+        <button class="btn btn-dark" onclick="saveFirebaseConfig()">Save & Connect</button>
+        <button class="btn btn-soft" onclick="clearFirebaseConfig()">Use Local Cache Only</button>
       </div>
+      <p id="cloudMsg" style="margin-top:8px;"></p>
     </div>
   </div>
 
-  <!-- Rename Category Modal (no native confirm/alert) -->
-  <div id="rename-cat-modal" class="fixed inset-0 z-50 hidden bg-black/65 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl border border-amber-300 shadow-2xl w-full max-w-sm p-6 space-y-4">
-      <h3 class="font-black text-lg text-slate-900">Rename Category</h3>
-      <input id="rename-cat-index" type="hidden" />
-      <input id="rename-cat-input" type="text" placeholder="Category name" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-amber-500 focus:outline-none text-sm" />
-      <div class="flex justify-end gap-2">
-        <button id="rename-cat-cancel" type="button" class="px-4 py-2 rounded-xl border border-gray-200 text-sm font-bold text-gray-700">Cancel</button>
-        <button id="rename-cat-save" type="button" class="px-5 py-2 rounded-xl bg-[#2a060d] hover:bg-[#460b16] text-amber-300 text-sm font-extrabold">Save</button>
-      </div>
-    </div>
-  </div>
+  <script type="module">
+    const STORAGE_KEY = "fw_chandwadkar_v5";
+    const FB_CFG_KEY = "fw_chandwadkar_fb_cfg_v1";
+    const ADMIN_PIN = "1234";
 
-  <!-- Bottom Sticky Order Bar -->
-  <div id="sticky-order-bar" class="fixed bottom-0 inset-x-0 z-30 royal-gold-header text-white px-3 sm:px-6 py-3 shadow-2xl">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-300/50 flex items-center justify-center text-amber-300 shrink-0">
-          <i class="fa-solid fa-bag-shopping"></i>
-        </div>
-        <div class="min-w-0">
-          <p class="text-xs text-amber-100/90 truncate">
-            Selected: <strong id="sticky-item-count" class="text-amber-300">0 Items</strong>
-            <span id="sticky-mode-tag" class="ml-1.5 px-1.5 py-0.5 rounded bg-black/30 text-[10px] font-bold uppercase">RETAIL</span>
-          </p>
-          <p class="text-sm sm:text-base font-black text-white">
-            Subtotal: <span id="sticky-subtotal" class="text-amber-300">₹0</span>
-          </p>
-        </div>
-      </div>
-      <button id="sticky-final-bill-btn" type="button" class="px-4 sm:px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#22060a] font-black text-xs sm:text-sm shadow transition flex items-center gap-2 shrink-0">
-        <span>Order Final &amp; Bill</span>
-        <i class="fa-solid fa-arrow-right"></i>
-      </button>
-    </div>
-  </div>
+    const DEFAULT_STATE = {
+      products: [
+        { id: "p1", name: "10cm Sparklers (Box)", category: "Sparklers", retail: 40, wholesale: 28, inStock: true, photo: "" },
+        { id: "p2", name: "15cm Colour Sparklers", category: "Sparklers", retail: 75, wholesale: 55, inStock: true, photo: "" },
+        { id: "p3", name: "Big Flower Pot (10 pcs)", category: "Flower Pots", retail: 120, wholesale: 90, inStock: true, photo: "" },
+        { id: "p4", name: "Ashoka Flower Pot Special", category: "Flower Pots", retail: 160, wholesale: 120, inStock: false, photo: "" },
+        { id: "p5", name: "Ground Chakkar Deluxe", category: "Chakkars", retail: 95, wholesale: 70, inStock: true, photo: "" },
+        { id: "p6", name: "30 Shot Sky Cake", category: "Sky Shots", retail: 480, wholesale: 380, inStock: true, photo: "" }
+      ],
+      wholesalePins: [
+        { code: "WS101", customer: "Patil Traders", expiresAt: Date.now() + 7 * 864e5 },
+        { code: "WS102", customer: "Deshmukh Agencies", expiresAt: Date.now() + 3 * 864e5 }
+      ],
+      pendingOrders: [],
+      billsByDate: {}
+    };
 
-  <!-- Toast Message Box -->
-  <div id="toast-box" class="fixed bottom-24 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-950 text-white text-xs sm:text-sm font-bold shadow-xl border border-amber-400/60"></div>
+    let state = loadLocalState();
+    let cart = {};
+    let activeCategory = "All";
+    let inStockOnly = false;
+    let wholesaleSession = null; // { code, customer, expiresAt }
+    let draftPhoto = "";
+    let fbDb = null;
+    let fbDocRef = null;
+    let isRemoteApplying = false;
 
-  <script>
-    (function () {
-      const STORAGE_KEY = 'fw_chandwadkar_v5';
-      const MIGRATION_KEYS = ['fw_chandwadkar_v4', 'fw_chandwadkar_v3'];
-
-      const DEFAULT_STATE = {
-        settings: {
-          marathiTitle: 'चांदवडकर फटाका',
-          shopName: 'Chandwadkar Fataka',
-          address: 'Nashik, Maharashtra',
-          whatsapp: '919999999999',
-          adminPin: '1234'
-        },
-        categories: [
-          'Sparklers / फुलबाजी',
-          'Flower Pots / अनार',
-          'Rockets / रॉकेट',
-          'Ground Chakkars / चक्री',
-          'Sky Shots / स्काय शॉट्स'
-        ],
-        products: [
-          { id: 1, name: '10cm Sparklers (Box)', category: 'Sparklers / फुलबाजी', retail: 40, wholesale: 28, photo: '', inStock: true },
-          { id: 2, name: '15cm Colour Sparklers', category: 'Sparklers / फुलबाजी', retail: 75, wholesale: 52, photo: '', inStock: true },
-          { id: 3, name: 'Big Flower Pot (10 pcs)', category: 'Flower Pots / अनार', retail: 120, wholesale: 85, photo: '', inStock: true },
-          { id: 4, name: 'Ashoka Flower Pot Special', category: 'Flower Pots / अनार', retail: 160, wholesale: 115, photo: '', inStock: false },
-          { id: 5, name: 'Rocket Pack (10 pcs)', category: 'Rockets / रॉकेट', retail: 190, wholesale: 140, photo: '', inStock: true },
-          { id: 6, name: 'Ground Chakkar Deluxe', category: 'Ground Chakkars / चक्री', retail: 150, wholesale: 110, photo: '', inStock: true },
-          { id: 7, name: 'Sky Shot 12 Shots', category: 'Sky Shots / स्काय शॉट्स', retail: 280, wholesale: 210, photo: '', inStock: true },
-          { id: 8, name: 'Sky Shot 30 Shots Mega', category: 'Sky Shots / स्काय शॉट्स', retail: 650, wholesale: 490, photo: '', inStock: true }
-        ],
-        wholesalePins: [],
-        pendingBills: [],
-        billsByDate: {},
-        invoiceSeq: 1000
-      };
-
-      function cloneObj(obj) {
-        return JSON.parse(JSON.stringify(obj));
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("fw_chandwadkar_v4");
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return { ...structuredClone(DEFAULT_STATE), ...parsed };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
       }
+    }
 
-      function esc(str) {
-        return String(str || '').replace(/[&<>"']/g, function (m) {
-          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
-        });
-      }
-
-      function normalizeState(parsed) {
-        if (!parsed || typeof parsed !== 'object') return cloneObj(DEFAULT_STATE);
-        const categories = Array.isArray(parsed.categories) && parsed.categories.length
-          ? parsed.categories.slice()
-          : cloneObj(DEFAULT_STATE.categories);
-
-        const products = Array.isArray(parsed.products) && parsed.products.length
-          ? parsed.products.map(function (p, idx) {
-              const inStock = typeof p.inStock === 'boolean'
-                ? p.inStock
-                : (typeof p.outOfStock === 'boolean' ? !p.outOfStock : true);
-              return {
-                id: p.id || (Date.now() + idx),
-                name: String(p.name || 'Fireworks Item'),
-                category: String(p.category || categories[0] || 'Sparklers / फुलबाजी'),
-                retail: Number(p.retail) || 0,
-                wholesale: Number(p.wholesale) || 0,
-                photo: String(p.photo || ''),
-                inStock: inStock
-              };
-            })
-          : cloneObj(DEFAULT_STATE.products);
-
-        return {
-          settings: Object.assign({}, DEFAULT_STATE.settings, parsed.settings || {}),
-          categories: categories,
-          products: products,
-          wholesalePins: Array.isArray(parsed.wholesalePins) ? parsed.wholesalePins.slice() : [],
-          pendingBills: Array.isArray(parsed.pendingBills) ? parsed.pendingBills.slice() : [],
-          billsByDate: parsed.billsByDate && typeof parsed.billsByDate === 'object' ? parsed.billsByDate : {},
-          invoiceSeq: typeof parsed.invoiceSeq === 'number' ? parsed.invoiceSeq : 1000
-        };
-      }
-
-      function loadState() {
+    async function persistState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (fbDocRef && !isRemoteApplying) {
         try {
-          const keys = [STORAGE_KEY].concat(MIGRATION_KEYS);
-          for (let i = 0; i < keys.length; i++) {
-            const raw = localStorage.getItem(keys[i]);
-            if (raw) {
-              const normalized = normalizeState(JSON.parse(raw));
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
-              return normalized;
-            }
-          }
+          await fbDocRef.set({ state, updatedAt: Date.now() }, { merge: true });
         } catch (err) {
-          // Safe fallback to default state
-        }
-        return cloneObj(DEFAULT_STATE);
-      }
-
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (err) {
-          showToast('Storage full. Remove some large photos.', 'error');
+          console.error("Firestore write error:", err);
         }
       }
+    }
 
-      let state = loadState();
-      let activeMode = 'retail';
-      let activeWsSession = null;
-      let activeCategory = 'All';
-      let inStockOnly = false;
-      let searchQuery = '';
-      let cart = {};
-      let lastPendingBill = null;
-      let pinModalPurpose = null;
-      let adminUnlocked = false;
-      let adminViewActive = false;
-      let editingPhotoData = '';
-      let toastTimer = null;
+    function getActiveWholesalePin() {
+      if (!wholesaleSession) return null;
+      if (Date.now() > wholesaleSession.expiresAt) {
+        wholesaleSession = null;
+        return null;
+      }
+      const entry = state.wholesalePins.find(p => p.code === wholesaleSession.code && Date.now() <= p.expiresAt);
+      if (!entry) {
+        wholesaleSession = null;
+        return null;
+      }
+      return entry;
+    }
 
-      function showToast(msg, type) {
-        const box = document.getElementById('toast-box');
-        box.textContent = msg;
-        box.className = 'fixed bottom-24 right-5 z-50 px-4 py-2.5 rounded-xl text-white text-xs sm:text-sm font-bold shadow-xl border ' +
-          (type === 'error' ? 'bg-red-700 border-red-300' : 'bg-slate-950 border-amber-400/60');
-        box.classList.remove('hidden');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          box.classList.add('hidden');
-        }, 3000);
+    function getUnitPrice(prod) {
+      const ws = getActiveWholesalePin();
+      return ws ? Number(prod.wholesale) : Number(prod.retail);
+    }
+
+    function renderModeBanner() {
+      const ws = getActiveWholesalePin();
+      document.getElementById("modeBadge").textContent = ws ? "Mode: Wholesale" : "Mode: Retail";
+      document.getElementById("wholesaleStatus").textContent = ws
+        ? `Wholesale active: ${ws.customer} (${ws.code}) • Expires: ${new Date(ws.expiresAt).toLocaleString("en-IN")}`
+        : "Retail दर लागू आहेत.";
+      document.getElementById("exitWholesaleBtn").style.display = ws ? "inline-block" : "none";
+    }
+
+    function renderCategories() {
+      const cats = ["All", ...new Set(state.products.map(p => p.category).filter(Boolean))];
+      const bar = document.getElementById("categoryBar");
+      bar.innerHTML = cats.map(c =>
+        `<button class="cat-btn ${activeCategory === c ? "active" : ""}" onclick="setCategory('${c.replace(/'/g, "\\'")}')">${c}</button>`
+      ).join("");
+      document.getElementById("catList").innerHTML = cats.filter(c => c !== "All").map(c => `<option value="${c}">`).join("");
+    }
+
+    function renderCatalog() {
+      renderModeBanner();
+      renderCategories();
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const items = state.products.filter(p => {
+        if (activeCategory !== "All" && p.category !== activeCategory) return false;
+        if (inStockOnly && !p.inStock) return false;
+        if (q && !`${p.name} ${p.category}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const grid = document.getElementById("catalogGrid");
+      if (!items.length) {
+        grid.innerHTML = `<div class="box">कोणतेही products सापडले नाहीत.</div>`;
+        return;
       }
 
-      function getCategoryEmoji(cat) {
-        const s = String(cat || '').toLowerCase();
-        if (s.includes('spark') || s.includes('फुलबाजी')) return '✨';
-        if (s.includes('pot') || s.includes('अनार')) return '🌋';
-        if (s.includes('rocket') || s.includes('रॉकेट')) return '🚀';
-        if (s.includes('chakkar') || s.includes('चक्री')) return '🌀';
-        if (s.includes('shot') || s.includes('स्काय')) return '🎆';
-        return '🧨';
-      }
-
-      function renderHeader() {
-        document.getElementById('hdr-marathi-title').textContent = state.settings.marathiTitle || 'चांदवडकर फटाका';
-        const phone = String(state.settings.whatsapp || '919999999999').trim();
-        const addr = String(state.settings.address || 'Nashik, Maharashtra').trim();
-        const shop = String(state.settings.shopName || 'Chandwadkar Fataka').trim();
-        document.getElementById('hdr-sub-meta').textContent =
-          shop + ' • Nashik | ' + addr + ' | +' + phone.replace(/^\+/, '');
-
-        const retailBtn = document.getElementById('btn-retail');
-        const wsBtn = document.getElementById('btn-wholesale');
-        const infoStrip = document.getElementById('mode-info-strip');
-
-        if (activeMode === 'retail') {
-          retailBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 border shadow bg-amber-400 text-[#22060a] border-amber-200';
-          wsBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 border shadow bg-[#1f070b] hover:bg-[#330b12] text-amber-200 border-amber-300/40';
-          infoStrip.innerHTML = '<i class="fa-solid fa-circle-info text-amber-600"></i><span>Retail Mode: Select quantities and click "Order Final &amp; Bill".</span>';
-        } else {
-          wsBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 border shadow bg-emerald-400 text-slate-950 border-emerald-200';
-          retailBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 border shadow bg-[#1f070b] hover:bg-[#330b12] text-white border-white/20';
-          infoStrip.innerHTML = '<i class="fa-solid fa-lock-open text-emerald-700"></i><span>Wholesale Mode Active: Customer-specific PIN rates applied.</span>';
-        }
-
-        const banner = document.getElementById('ws-session-banner');
-        if (activeMode === 'wholesale' && activeWsSession) {
-          banner.classList.remove('hidden');
-          document.getElementById('ws-customer-name').textContent = activeWsSession.customerName;
-          document.getElementById('ws-one-time-badge').classList.toggle('hidden', !activeWsSession.oneTime);
-          updateWsCountdown();
-        } else {
-          banner.classList.add('hidden');
-        }
-      }
-
-      function updateWsCountdown() {
-        if (!activeWsSession) return;
-        const rem = activeWsSession.expiresAt - Date.now();
-        if (rem <= 0) {
-          lockWholesale('Wholesale PIN expired.');
-          return;
-        }
-        const totalSec = Math.floor(rem / 1000);
-        const hrs = Math.floor(totalSec / 3600);
-        const mins = Math.floor((totalSec % 3600) / 60);
-        const secs = totalSec % 60;
-        const pad = function (n) { return String(n).padStart(2, '0'); };
-        document.getElementById('ws-countdown').textContent = pad(hrs) + ':' + pad(mins) + ':' + pad(secs);
-      }
-
-      function lockWholesale(reason) {
-        activeWsSession = null;
-        activeMode = 'retail';
-        renderHeader();
-        renderProducts();
-        renderInvoicePreview();
-        if (reason) showToast(reason, 'error');
-      }
-
-      function applyPageView() {
-        document.getElementById('storefront-view').classList.toggle('hidden', adminViewActive);
-        document.getElementById('admin-view').classList.toggle('hidden', !adminViewActive);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      function renderCategoryPills() {
-        const container = document.getElementById('category-pills');
-        const allCats = ['All'].concat(state.categories);
-        if (!allCats.includes(activeCategory)) activeCategory = 'All';
-
-        container.innerHTML = allCats.map(function (cat) {
-          const active = cat === activeCategory;
-          return (
-            '<button type="button" data-cat="' + esc(cat) + '" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition border ' +
-            (active
-              ? 'bg-[#4b0d16] text-amber-300 border-amber-400 shadow'
-              : 'bg-white text-gray-700 border-gray-200 hover:border-amber-400') +
-            '">' + esc(cat) + '</button>'
-          );
-        }).join('');
-
-        container.querySelectorAll('button[data-cat]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            activeCategory = btn.getAttribute('data-cat');
-            renderCategoryPills();
-            renderProducts();
-          });
-        });
-      }
-
-      function getCartSummary() {
-        let total = 0;
-        const items = [];
-        state.products.forEach(function (p) {
-          if (!p.inStock) return;
-          const qty = cart[p.id] || 0;
-          if (qty > 0) {
-            const rate = activeMode === 'wholesale' ? p.wholesale : p.retail;
-            const amount = qty * rate;
-            total += amount;
-            items.push({ id: p.id, name: p.name, category: p.category, qty: qty, rate: rate, amount: amount });
-          }
-        });
-        return { items: items, total: total };
-      }
-
-      function renderProducts() {
-        const q = searchQuery.trim().toLowerCase();
-        const filtered = state.products.filter(function (p) {
-          if (inStockOnly && !p.inStock) return false;
-          if (activeCategory !== 'All' && p.category !== activeCategory) return false;
-          if (q && p.name.toLowerCase().indexOf(q) === -1 && p.category.toLowerCase().indexOf(q) === -1) return false;
-          return true;
-        });
-
-        document.getElementById('catalog-count-badge').textContent = filtered.length + ' Products';
-        const grid = document.getElementById('product-grid');
-        const empty = document.getElementById('empty-state');
-
-        if (!filtered.length) {
-          grid.innerHTML = '';
-          empty.classList.remove('hidden');
-          return;
-        }
-        empty.classList.add('hidden');
-
-        grid.innerHTML = filtered.map(function (p) {
-          const isOut = !p.inStock;
-          const rate = activeMode === 'wholesale' ? p.wholesale : p.retail;
-          const qty = isOut ? 0 : (cart[p.id] || 0);
-          const sub = qty * rate;
-
-          const mediaHtml = p.photo
-            ? '<img src="' + p.photo + '" alt="' + esc(p.name) + '" class="w-full h-full object-cover ' + (isOut ? 'grayscale opacity-50' : '') + '" />'
-            : '<div class="flex flex-col items-center justify-center gap-1 ' + (isOut ? 'opacity-45 grayscale' : '') + '"><span class="text-4xl select-none">' + getCategoryEmoji(p.category) + '</span><span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-900/60">CHANDWADKAR FATAKA</span></div>';
-
-          const outBadge = isOut
-            ? '<span class="absolute top-2 right-2 px-2.5 py-0.5 rounded-full text-[10px] font-black bg-red-600 text-white shadow"><i class="fa-solid fa-ban mr-1"></i>Out of Stock</span>'
-            : '';
-
-          const plusBtn = isOut
-            ? '<button type="button" disabled aria-disabled="true" title="Out of Stock" class="w-8 h-8 rounded-lg bg-gray-200 text-gray-400 cursor-not-allowed flex items-center justify-center"><i class="fa-solid fa-lock text-xs"></i></button>'
-            : '<button type="button" data-qty-id="' + p.id + '" data-delta="1" class="w-8 h-8 rounded-lg bg-amber-500 hover:bg-amber-600 text-[#22060a] font-black shadow-sm transition">+</button>';
-
-          return (
-            '<div class="bg-white rounded-2xl border overflow-hidden flex flex-col shadow-sm hover:shadow-md transition ' +
-            (isOut ? 'border-red-200 bg-red-50/20' : (qty > 0 ? 'border-amber-500 ring-2 ring-amber-200' : 'border-amber-200/80')) + '">' +
-              '<div class="h-36 bg-gradient-to-br from-amber-50 via-yellow-100 to-orange-100 relative flex items-center justify-center overflow-hidden">' +
-                mediaHtml +
-                '<span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#2a060d]/90 text-amber-300">' + esc(p.category) + '</span>' +
-                outBadge +
-              '</div>' +
-              '<div class="p-3.5 flex-1 flex flex-col justify-between gap-2.5">' +
-                '<h3 class="font-bold text-gray-900 text-sm leading-snug">' + esc(p.name) + '</h3>' +
-                '<div class="flex items-center justify-between pt-2 border-t border-gray-100">' +
-                  '<div>' +
-                    '<p class="text-[10px] font-extrabold uppercase ' + (activeMode === 'wholesale' ? 'text-emerald-700' : 'text-amber-700') + '">' + activeMode + ' rate</p>' +
-                    '<p class="text-lg font-black ' + (activeMode === 'wholesale' ? 'text-emerald-800' : 'text-slate-900') + '">₹' + rate + '</p>' +
-                  '</div>' +
-                  '<div class="flex items-center gap-1.5">' +
-                    '<button type="button" data-qty-id="' + p.id + '" data-delta="-1" ' + (isOut && qty === 0 ? 'disabled' : '') + ' class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 disabled:opacity-40 font-black text-gray-800 transition">-</button>' +
-                    '<span class="w-7 text-center font-black text-sm">' + qty + '</span>' +
-                    plusBtn +
-                  '</div>' +
-                '</div>' +
-                (sub > 0 ? '<div class="text-right text-xs font-extrabold text-amber-700">Subtotal: ₹' + sub.toLocaleString('en-IN') + '</div>' : '') +
-              '</div>' +
-            '</div>'
-          );
-        }).join('');
-
-        grid.querySelectorAll('button[data-qty-id]:not([disabled])').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const id = Number(btn.getAttribute('data-qty-id'));
-            const delta = Number(btn.getAttribute('data-delta'));
-            const prod = state.products.find(function (x) { return x.id === id; });
-            if (!prod) return;
-            if (delta > 0 && !prod.inStock) {
-              showToast('This item is Out of Stock.', 'error');
-              return;
-            }
-            const next = Math.max(0, Math.min(999, (cart[id] || 0) + delta));
-            if (next === 0) delete cart[id];
-            else cart[id] = next;
-            renderProducts();
-            renderInvoicePreview();
-          });
-        });
-      }
-
-      function buildBillHtml(bill) {
-        const rows = bill.items.map(function (it) {
-          return (
-            '<tr>' +
-              '<td class="py-1.5 px-2 font-semibold text-gray-900">' + esc(it.name) + '</td>' +
-              '<td class="py-1.5 px-2 text-center">' + it.qty + '</td>' +
-              '<td class="py-1.5 px-2 text-right">₹' + it.rate + '</td>' +
-              '<td class="py-1.5 px-2 text-right font-bold">₹' + it.amount.toLocaleString('en-IN') + '</td>' +
-            '</tr>'
-          );
-        }).join('');
-
-        const statusBadge = bill.status === 'PENDING'
-          ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-black">PENDING APPROVAL</span>'
-          : '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black">APPROVED</span>';
-
-        return (
-          '<div class="space-y-2">' +
-            '<div class="flex flex-wrap justify-between gap-2 text-xs bg-amber-50/80 p-3 rounded-xl border border-amber-200">' +
-              '<div><strong class="text-sm text-[#4b0d16]">' + esc(state.settings.marathiTitle) + '</strong> (' + esc(state.settings.shopName) + ')<br/>' + esc(state.settings.address) + '</div>' +
-              '<div class="text-right">Request: <strong>' + esc(bill.invoiceNo) + '</strong> ' + statusBadge + '<br/>Date: <strong>' + esc(bill.date) + '</strong> ' + esc(bill.time || '') + '<br/>Customer: <strong>' + esc(bill.customerName) + '</strong> | Mode: <strong class="uppercase">' + esc(bill.mode) + '</strong></div>' +
-            '</div>' +
-            '<div class="overflow-x-auto">' +
-              '<table class="w-full text-sm border-collapse">' +
-                '<thead><tr class="border-b text-xs text-gray-500"><th class="py-1.5 px-2 text-left">Item</th><th class="py-1.5 px-2 text-center">Qty</th><th class="py-1.5 px-2 text-right">Rate</th><th class="py-1.5 px-2 text-right">Total</th></tr></thead>' +
-                '<tbody class="divide-y divide-gray-100">' + rows + '</tbody>' +
-              '</table>' +
-            '</div>' +
-            '<div class="flex justify-end pt-2 border-t border-gray-200">' +
-              '<p class="text-lg font-black text-gray-900">Grand Total: <span class="text-amber-700">₹' + bill.total.toLocaleString('en-IN') + '</span></p>' +
-            '</div>' +
-          '</div>'
-        );
-      }
-
-      function renderInvoicePreview() {
-        const clearBtn = document.getElementById('clear-cart-btn');
-        const summary = getCartSummary();
-        clearBtn.classList.toggle('hidden', summary.items.length === 0);
-
-        const totalQty = summary.items.reduce(function (s, it) { return s + it.qty; }, 0);
-        document.getElementById('sticky-item-count').textContent = totalQty + (totalQty === 1 ? ' Item' : ' Items');
-        document.getElementById('sticky-mode-tag').textContent = activeMode.toUpperCase();
-        document.getElementById('sticky-subtotal').textContent = '₹' + summary.total.toLocaleString('en-IN');
-
-        const custName = (document.getElementById('customer-name-input').value || '').trim() || 'Walk-in Customer';
-        const preview = document.getElementById('invoice-preview');
-
-        if (!summary.items.length) {
-          preview.innerHTML = lastPendingBill
-            ? buildBillHtml(lastPendingBill)
-            : '<p class="text-sm text-gray-500">Select item quantities above to preview your bill request.</p>';
-          return;
-        }
-
-        preview.innerHTML = buildBillHtml({
-          invoiceNo: 'DRAFT',
-          status: 'PENDING',
-          date: new Date().toISOString().slice(0, 10),
-          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-          mode: activeMode,
-          customerName: custName,
-          items: summary.items,
-          total: summary.total
-        });
-      }
-
-      // Approval-gated: NEVER saves directly into billsByDate
-      function submitFinalBillRequest() {
-        const summary = getCartSummary();
-        if (!summary.items.length) {
-          showToast('Add at least 1 in-stock item first.', 'error');
-          return;
-        }
-
-        const now = new Date();
-        const dateKey = now.toISOString().slice(0, 10);
-        state.invoiceSeq = (state.invoiceSeq || 1000) + 1;
-
-        const pendingBill = {
-          id: Date.now(),
-          invoiceNo: 'REQ-' + state.invoiceSeq,
-          status: 'PENDING',
-          date: dateKey,
-          time: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-          mode: activeMode,
-          customerName: (document.getElementById('customer-name-input').value || '').trim() || 'Walk-in Customer',
-          wsPinCustomer: activeMode === 'wholesale' && activeWsSession ? activeWsSession.customerName : '',
-          items: summary.items,
-          total: summary.total
-        };
-
-        if (activeMode === 'wholesale' && activeWsSession && activeWsSession.oneTime) {
-          const pinRec = state.wholesalePins.find(function (x) { return x.id === activeWsSession.pinId; });
-          if (pinRec) pinRec.used = true;
-          activeWsSession = null;
-          activeMode = 'retail';
-        }
-
-        state.pendingBills.unshift(pendingBill);
-        saveState();
-
-        lastPendingBill = pendingBill;
-        cart = {};
-        renderHeader();
-        renderProducts();
-        renderInvoicePreview();
-        updatePendingBadge();
-        if (adminUnlocked) renderPendingApprovals();
-
-        openApprovalModal(pendingBill);
-      }
-
-      function openApprovalModal(bill) {
-        const box = document.getElementById('approval-modal-summary');
-        const lines = bill.items.map(function (it) {
-          return '<div class="flex justify-between"><span>' + esc(it.name) + ' × ' + it.qty + '</span><strong>₹' + it.amount.toLocaleString('en-IN') + '</strong></div>';
-        }).join('');
-        box.innerHTML =
-          '<div class="flex justify-between font-bold text-slate-900"><span>Request: ' + esc(bill.invoiceNo) + '</span><span>' + esc(bill.date) + '</span></div>' +
-          '<div class="text-gray-600">Customer: <strong>' + esc(bill.customerName) + '</strong> (' + esc(bill.mode.toUpperCase()) + ')</div>' +
-          '<hr class="border-amber-200 my-1" />' +
-          lines +
-          '<hr class="border-amber-200 my-1" />' +
-          '<div class="flex justify-between font-black text-sm text-amber-800"><span>Total</span><span>₹' + bill.total.toLocaleString('en-IN') + '</span></div>';
-        document.getElementById('approval-modal').classList.remove('hidden');
-      }
-
-      function closeApprovalModal() {
-        document.getElementById('approval-modal').classList.add('hidden');
-      }
-
-      function shareBillWhatsApp(bill) {
-        const target = bill || lastPendingBill;
-        if (!target) {
-          showToast('Submit a bill request first.', 'error');
-          return;
-        }
-        const lines = [
-          '*' + state.settings.marathiTitle + '* (Approval Request)',
-          'Request: ' + target.invoiceNo + ' | Date: ' + target.date,
-          'Customer: ' + target.customerName + ' (' + target.mode.toUpperCase() + ')',
-          ''
-        ];
-        target.items.forEach(function (it) {
-          lines.push('• ' + it.name + ' x ' + it.qty + ' @ ₹' + it.rate + ' = ₹' + it.amount);
-        });
-        lines.push('', '*Total: ₹' + target.total + '*');
-        const phone = String(state.settings.whatsapp || '').replace(/\D/g, '');
-        window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
-      }
-
-      // PIN Modal
-      function openPinModal(purpose) {
-        pinModalPurpose = purpose;
-        document.getElementById('pin-modal-error').classList.add('hidden');
-        document.getElementById('pin-modal-input').value = '';
-        if (purpose === 'wholesale') {
-          document.getElementById('pin-modal-title').textContent = 'Wholesale Access PIN';
-          document.getElementById('pin-modal-desc').textContent = 'Enter your expiring customer-wise Wholesale PIN.';
-        } else {
-          document.getElementById('pin-modal-title').textContent = 'Owner / Admin PIN';
-          document.getElementById('pin-modal-desc').textContent = 'Enter Owner PIN (default: 1234).';
-        }
-        document.getElementById('pin-modal').classList.remove('hidden');
-        setTimeout(function () { document.getElementById('pin-modal-input').focus(); }, 50);
-      }
-
-      function closePinModal() {
-        document.getElementById('pin-modal').classList.add('hidden');
-        pinModalPurpose = null;
-      }
-
-      function submitPinModal() {
-        const val = (document.getElementById('pin-modal-input').value || '').trim();
-        const err = document.getElementById('pin-modal-error');
-
-        if (pinModalPurpose === 'wholesale') {
-          const now = Date.now();
-          const match = state.wholesalePins.find(function (p) {
-            return String(p.pin) === val && !p.revoked && (!p.oneTime || !p.used) && Number(p.expiresAt) > now;
-          });
-          if (!match) {
-            err.textContent = 'Invalid, expired, or already-used Wholesale PIN.';
-            err.classList.remove('hidden');
-            return;
-          }
-          activeWsSession = {
-            pinId: match.id,
-            customerName: match.customerName,
-            oneTime: Boolean(match.oneTime),
-            expiresAt: Number(match.expiresAt)
-          };
-          activeMode = 'wholesale';
-          adminViewActive = false;
-          applyPageView();
-          closePinModal();
-          renderHeader();
-          renderProducts();
-          renderInvoicePreview();
-          showToast('Wholesale unlocked for ' + match.customerName + '.');
-        } else if (pinModalPurpose === 'admin') {
-          if (val !== String(state.settings.adminPin || '1234')) {
-            err.textContent = 'Incorrect Owner / Admin PIN.';
-            err.classList.remove('hidden');
-            return;
-          }
-          adminUnlocked = true;
-          closePinModal();
-          openAdminWorkspace();
-        }
-      }
-
-      // Admin Workspace
-      function updatePendingBadge() {
-        document.getElementById('pending-count-badge').textContent = String((state.pendingBills || []).length);
-      }
-
-      function openAdminWorkspace() {
-        adminViewActive = true;
-        applyPageView();
-        switchAdminTab('approvals');
-        updatePendingBadge();
-        renderPendingApprovals();
-        renderAdminBills();
-        renderAdminProducts();
-        renderAdminCategories();
-        renderAdminPins();
-        syncSettingsForm();
-      }
-
-      function switchAdminTab(tabName) {
-        document.querySelectorAll('.admin-tab-pane').forEach(function (el) {
-          el.classList.toggle('hidden', el.id !== 'admin-tab-' + tabName);
-        });
-        document.querySelectorAll('.admin-tab-btn').forEach(function (btn) {
-          const active = btn.getAttribute('data-admin-tab') === tabName;
-          btn.className = 'admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5 transition ' +
-            (active ? 'bg-[#2a060d] text-amber-300 shadow' : 'bg-white text-gray-700 hover:bg-amber-100');
-        });
-      }
-
-      function renderPendingApprovals() {
-        updatePendingBadge();
-        const container = document.getElementById('admin-pending-list');
-        if (!state.pendingBills.length) {
-          container.innerHTML = '<div class="p-8 text-center rounded-2xl border border-dashed border-gray-300 text-sm text-gray-500">No pending bill requests right now.</div>';
-          return;
-        }
-        container.innerHTML = state.pendingBills.map(function (b) {
-          const itemLines = (b.items || []).map(function (it) {
-            return '<span class="inline-block mr-2 mb-1 px-2 py-0.5 rounded bg-gray-100 text-xs">' + esc(it.name) + ' × ' + it.qty + ' (₹' + it.amount + ')</span>';
-          }).join('');
-          return (
-            '<div class="border border-amber-200 bg-amber-50/40 rounded-2xl p-4 space-y-3">' +
-              '<div class="flex flex-wrap items-center justify-between gap-2">' +
-                '<div>' +
-                  '<strong class="text-sm text-slate-900">' + esc(b.invoiceNo) + '</strong> — <span class="font-bold text-amber-900">' + esc(b.customerName) + '</span>' +
-                  '<span class="ml-2 text-xs text-gray-500">' + esc(b.date) + ' ' + esc(b.time || '') + ' • ' + esc(b.mode).toUpperCase() + '</span>' +
-                '</div>' +
-                '<div class="text-base font-black text-slate-900">₹' + Number(b.total || 0).toLocaleString('en-IN') + '</div>' +
-              '</div>' +
-              '<div class="flex flex-wrap">' + itemLines + '</div>' +
-              '<div class="flex flex-wrap justify-end gap-2">' +
-                '<button type="button" data-reject-bill="' + b.id + '" class="px-3.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-extrabold">Reject</button>' +
-                '<button type="button" data-approve-bill="' + b.id + '" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow">Approve &amp; Save to Folder</button>' +
-              '</div>' +
-            '</div>'
-          );
-        }).join('');
-
-        container.querySelectorAll('button[data-approve-bill]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const id = Number(btn.getAttribute('data-approve-bill'));
-            const idx = state.pendingBills.findIndex(function (x) { return x.id === id; });
-            if (idx === -1) return;
-            const bill = state.pendingBills.splice(idx, 1)[0];
-            bill.status = 'APPROVED';
-            bill.approvedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            const folderKey = bill.date || new Date().toISOString().slice(0, 10);
-            state.billsByDate[folderKey] = state.billsByDate[folderKey] || [];
-            state.billsByDate[folderKey].unshift(bill);
-            saveState();
-            renderPendingApprovals();
-            renderAdminBills();
-            showToast('Approved ' + bill.invoiceNo + ' & saved in folder ' + folderKey + '.');
-          });
-        });
-
-        container.querySelectorAll('button[data-reject-bill]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const id = Number(btn.getAttribute('data-reject-bill'));
-            state.pendingBills = state.pendingBills.filter(function (x) { return x.id !== id; });
-            saveState();
-            renderPendingApprovals();
-            showToast('Bill request rejected.');
-          });
-        });
-      }
-
-      function renderAdminBills() {
-        const container = document.getElementById('admin-bills-folders');
-        const dates = Object.keys(state.billsByDate || {}).sort().reverse();
-        if (!dates.length) {
-          container.innerHTML = '<p class="text-sm text-gray-500">No approved bills in date-wise folders yet.</p>';
-          return;
-        }
-        container.innerHTML = dates.map(function (dateKey) {
-          const bills = state.billsByDate[dateKey] || [];
-          const dayTotal = bills.reduce(function (s, b) { return s + (Number(b.total) || 0); }, 0);
-          return (
-            '<div class="border border-gray-200 rounded-2xl overflow-hidden bg-white">' +
-              '<div class="bg-amber-50/70 px-4 py-3 flex items-center justify-between border-b">' +
-                '<div><i class="fa-solid fa-folder-open text-amber-600 mr-2"></i><strong class="text-sm text-slate-900">' + esc(dateKey) + '</strong> <span class="text-xs text-gray-500">(' + bills.length + ' bills)</span></div>' +
-                '<span class="text-sm font-black text-emerald-700">Day Total: ₹' + dayTotal.toLocaleString('en-IN') + '</span>' +
-              '</div>' +
-              '<div class="divide-y divide-gray-100">' +
-                bills.map(function (b, idx) {
-                  return (
-                    '<div class="px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">' +
-                      '<div><strong>' + esc(b.invoiceNo) + '</strong> — ' + esc(b.customerName) + ' <span class="text-xs text-gray-500">(' + esc(b.mode) + ', ' + esc(b.time || '') + ')</span></div>' +
-                      '<div class="flex items-center gap-2">' +
-                        '<strong class="text-amber-800">₹' + Number(b.total || 0).toLocaleString('en-IN') + '</strong>' +
-                        '<button type="button" data-view-bill="' + dateKey + '|' + idx + '" class="px-2.5 py-1 rounded-lg bg-[#2a060d] text-amber-300 text-xs font-bold">View/Print</button>' +
-                        '<button type="button" data-del-bill="' + dateKey + '|' + idx + '" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 border border-red-200 text-xs font-bold">Delete</button>' +
-                      '</div>' +
-                    '</div>'
-                  );
-                }).join('') +
-              '</div>' +
-            '</div>'
-          );
-        }).join('');
-
-        container.querySelectorAll('button[data-view-bill]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const parts = btn.getAttribute('data-view-bill').split('|');
-            const bill = (state.billsByDate[parts[0]] || [])[Number(parts[1])];
-            if (!bill) return;
-            lastPendingBill = bill;
-            adminViewActive = false;
-            applyPageView();
-            renderInvoicePreview();
-            document.getElementById('invoice-section').scrollIntoView({ behavior: 'smooth' });
-          });
-        });
-
-        container.querySelectorAll('button[data-del-bill]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const parts = btn.getAttribute('data-del-bill').split('|');
-            const list = state.billsByDate[parts[0]];
-            if (!Array.isArray(list)) return;
-            list.splice(Number(parts[1]), 1);
-            if (!list.length) delete state.billsByDate[parts[0]];
-            saveState();
-            renderAdminBills();
-            showToast('Bill deleted.');
-          });
-        });
-      }
-
-      function renderAdminCategoryOptions(extraCategory) {
-        const sel = document.getElementById('prod-category');
-        const cur = extraCategory || sel.value;
-        const opts = state.categories.slice();
-        if (extraCategory && !opts.includes(extraCategory)) opts.unshift(extraCategory);
-        sel.innerHTML = opts.map(function (c) {
-          return '<option value="' + esc(c) + '">' + esc(c) + '</option>';
-        }).join('');
-        if (opts.includes(cur)) sel.value = cur;
-      }
-
-      function setPhotoPreview(dataUrl) {
-        editingPhotoData = dataUrl || '';
-        const wrap = document.getElementById('prod-photo-preview-wrap');
-        const img = document.getElementById('prod-photo-preview');
-        if (editingPhotoData) {
-          img.src = editingPhotoData;
-          wrap.classList.remove('hidden');
-        } else {
-          img.src = '';
-          wrap.classList.add('hidden');
-        }
-      }
-
-      function compressImage(file) {
-        return new Promise(function (resolve) {
-          const reader = new FileReader();
-          reader.onload = function () {
-            const img = new Image();
-            img.onload = function () {
-              const canvas = document.createElement('canvas');
-              const maxDim = 480;
-              const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
-              canvas.width = Math.max(1, Math.round(img.width * scale));
-              canvas.height = Math.max(1, Math.round(img.height * scale));
-              const ctx = canvas.getContext('2d');
-              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-              resolve(canvas.toDataURL('image/jpeg', 0.72));
-            };
-            img.onerror = function () { resolve(''); };
-            img.src = reader.result;
-          };
-          reader.onerror = function () { resolve(''); };
-          reader.readAsDataURL(file);
-        });
-      }
-
-      function renderAdminProducts() {
-        renderAdminCategoryOptions();
-        const tbody = document.getElementById('admin-product-rows');
-        tbody.innerHTML = state.products.map(function (p) {
-          const stockBtn = p.inStock
-            ? '<button type="button" data-toggle-stock="' + p.id + '" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 hover:bg-emerald-200 text-xs font-extrabold mr-1">In Stock</button>'
-            : '<button type="button" data-toggle-stock="' + p.id + '" class="px-2.5 py-1 rounded-lg bg-red-100 text-red-700 hover:bg-red-200 text-xs font-extrabold mr-1">Out of Stock</button>';
-
-          return (
-            '<tr class="hover:bg-gray-50">' +
-              '<td class="py-2.5 px-3 flex items-center gap-2.5">' +
-                '<div class="w-10 h-10 rounded-lg bg-amber-50 border border-amber-200 overflow-hidden flex items-center justify-center shrink-0">' +
-                  (p.photo ? '<img src="' + p.photo + '" class="w-full h-full object-cover" />' : '<span class="text-lg">' + getCategoryEmoji(p.category) + '</span>') +
-                '</div>' +
-                '<span class="font-bold text-gray-900">' + esc(p.name) + '</span>' +
-              '</td>' +
-              '<td class="py-2.5 px-3 text-xs text-gray-600">' + esc(p.category) + '</td>' +
-              '<td class="py-2.5 px-3 text-right font-bold">₹' + p.retail + '</td>' +
-              '<td class="py-2.5 px-3 text-right font-bold text-emerald-700">₹' + p.wholesale + '</td>' +
-              '<td class="py-2.5 px-3 text-right whitespace-nowrap">' +
-                stockBtn +
-                '<button type="button" data-edit-prod="' + p.id + '" class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>' +
-                '<button type="button" data-del-prod="' + p.id + '" class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg" title="Delete"><i class="fa-solid fa-trash-can"></i></button>' +
-              '</td>' +
-            '</tr>'
-          );
-        }).join('');
-
-        tbody.querySelectorAll('button[data-toggle-stock]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const id = Number(btn.getAttribute('data-toggle-stock'));
-            const p = state.products.find(function (x) { return Number(x.id) === id; });
-            if (!p) return;
-            p.inStock = !p.inStock;
-            if (!p.inStock) delete cart[id];
-            saveState();
-            renderAdminProducts();
-            renderProducts();
-            renderInvoicePreview();
-            showToast(p.name + (p.inStock ? ' marked In Stock.' : ' marked Out of Stock.'));
-          });
-        });
-
-        tbody.querySelectorAll('button[data-edit-prod]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const id = Number(btn.getAttribute('data-edit-prod'));
-            const p = state.products.find(function (x) { return Number(x.id) === id; });
-            if (!p) return;
-            renderAdminCategoryOptions(p.category);
-            document.getElementById('prod-edit-id').value = String(p.id);
-            document.getElementById('prod-name').value = p.name;
-            document.getElementById('prod-category').value = p.category;
-            document.getElementById('prod-retail').value = p.retail;
-            document.getElementById('prod-wholesale').value = p.wholesale;
-            document.getElementById('prod-instock').checked = Boolean(p.inStock);
-            document.getElementById('prod-photo').value = '';
-            setPhotoPreview(p.photo || '');
-            document.getElementById('prod-form-title').textContent = 'Editing: ' + p.name;
-            document.getElementById('prod-submit-btn').textContent = 'Save Changes';
-            document.getElementById('cancel-edit-prod-btn').classList.remove('hidden');
-            const formEl = document.getElementById('product-form');
-            formEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            document.getElementById('prod-name').focus();
-          });
-        });
-
-        tbody.querySelectorAll('button[data-del-prod]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const id = Number(btn.getAttribute('data-del-prod'));
-            state.products = state.products.filter(function (x) { return Number(x.id) !== id; });
-            delete cart[id];
-            if (String(document.getElementById('prod-edit-id').value) === String(id)) {
-              resetProductForm();
-            }
-            saveState();
-            renderAdminProducts();
-            renderProducts();
-            renderInvoicePreview();
-            showToast('Product deleted.');
-          });
-        });
-      }
-
-      function resetProductForm() {
-        document.getElementById('product-form').reset();
-        document.getElementById('prod-edit-id').value = '';
-        document.getElementById('prod-photo').value = '';
-        document.getElementById('prod-instock').checked = true;
-        setPhotoPreview('');
-        document.getElementById('prod-form-title').textContent = 'Add New Product';
-        document.getElementById('prod-submit-btn').textContent = 'Save Product';
-        document.getElementById('cancel-edit-prod-btn').classList.add('hidden');
-        renderAdminCategoryOptions();
-      }
-
-      function renderAdminCategories() {
-        const list = document.getElementById('admin-category-list');
-        list.innerHTML = state.categories.map(function (cat, idx) {
-          return (
-            '<div class="flex items-center justify-between gap-2 p-3 rounded-xl border border-gray-200 bg-gray-50">' +
-              '<span class="font-bold text-sm text-gray-900 truncate">' + esc(cat) + '</span>' +
-              '<div class="flex items-center gap-1.5 shrink-0">' +
-                '<button type="button" data-rename-cat="' + idx + '" class="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-xs font-bold text-amber-900 hover:bg-amber-50">Rename</button>' +
-                '<button type="button" data-del-cat="' + idx + '" class="px-2.5 py-1 rounded-lg bg-white border text-xs font-bold text-red-700 hover:bg-red-50">Delete</button>' +
-              '</div>' +
-            '</div>'
-          );
-        }).join('');
-
-        list.querySelectorAll('button[data-rename-cat]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const idx = Number(btn.getAttribute('data-rename-cat'));
-            const oldName = state.categories[idx];
-            if (!oldName) return;
-            document.getElementById('rename-cat-index').value = String(idx);
-            document.getElementById('rename-cat-input').value = oldName;
-            document.getElementById('rename-cat-modal').classList.remove('hidden');
-            setTimeout(function () { document.getElementById('rename-cat-input').focus(); }, 50);
-          });
-        });
-
-        list.querySelectorAll('button[data-del-cat]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const idx = Number(btn.getAttribute('data-del-cat'));
-            if (state.categories.length <= 1) {
-              showToast('At least 1 category must remain.', 'error');
-              return;
-            }
-            const removed = state.categories[idx];
-            state.categories.splice(idx, 1);
-            const fallback = state.categories[0];
-            state.products.forEach(function (p) {
-              if (p.category === removed) p.category = fallback;
-            });
-            if (activeCategory === removed) activeCategory = 'All';
-            saveState();
-            renderCategoryPills();
-            renderAdminCategories();
-            renderAdminProducts();
-            renderProducts();
-            showToast('Category deleted.');
-          });
-        });
-      }
-
-      function renderAdminPins() {
-        const container = document.getElementById('admin-ws-pin-list');
-        if (!state.wholesalePins.length) {
-          container.innerHTML = '<p class="text-sm text-gray-500">No customer Wholesale PINs generated yet.</p>';
-          return;
-        }
-        const now = Date.now();
-        container.innerHTML = state.wholesalePins.map(function (p) {
-          const expired = Number(p.expiresAt) <= now;
-          const statusLabel = p.revoked ? 'Revoked' : (p.oneTime && p.used ? 'Used' : (expired ? 'Expired' : 'Active'));
-          const statusClass = statusLabel === 'Active' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700';
-          return (
-            '<div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl border border-gray-200 bg-white">' +
-              '<div class="space-y-0.5">' +
-                '<div class="flex items-center gap-2">' +
-                  '<strong class="text-sm text-gray-900">' + esc(p.customerName) + '</strong>' +
-                  '<span class="font-mono text-xs px-2 py-0.5 rounded bg-slate-100 font-bold">PIN: ' + esc(p.pin) + '</span>' +
-                  '<span class="text-[11px] px-2 py-0.5 rounded-full font-extrabold ' + statusClass + '">' + statusLabel + '</span>' +
-                  (p.oneTime ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">One-Time</span>' : '') +
-                '</div>' +
-                '<p class="text-[11px] text-gray-500">Expires: ' + new Date(Number(p.expiresAt)).toLocaleString() + '</p>' +
-              '</div>' +
-              '<div class="flex items-center gap-2">' +
-                '<button type="button" data-wa-pin="' + p.id + '" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"><i class="fa-brands fa-whatsapp mr-1"></i>Share</button>' +
-                '<button type="button" data-revoke-pin="' + p.id + '" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold">' + (p.revoked ? 'Enable' : 'Revoke') + '</button>' +
-              '</div>' +
-            '</div>'
-          );
-        }).join('');
-
-        container.querySelectorAll('button[data-wa-pin]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const rec = state.wholesalePins.find(function (x) { return x.id === Number(btn.getAttribute('data-wa-pin')); });
-            if (!rec) return;
-            const msg = [
-              '*' + state.settings.marathiTitle + ' - Wholesale Access*',
-              'Customer: ' + rec.customerName,
-              'PIN: *' + rec.pin + '*',
-              'Valid till: ' + new Date(Number(rec.expiresAt)).toLocaleString(),
-              rec.oneTime ? 'Note: One-time use PIN.' : ''
-            ].filter(Boolean).join('\n');
-            const phone = String(state.settings.whatsapp || '').replace(/\D/g, '');
-            window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-          });
-        });
-
-        container.querySelectorAll('button[data-revoke-pin]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const rec = state.wholesalePins.find(function (x) { return x.id === Number(btn.getAttribute('data-revoke-pin')); });
-            if (!rec) return;
-            rec.revoked = !rec.revoked;
-            saveState();
-            renderAdminPins();
-          });
-        });
-      }
-
-      function syncSettingsForm() {
-        document.getElementById('cfg-marathi').value = state.settings.marathiTitle || '';
-        document.getElementById('cfg-shop').value = state.settings.shopName || '';
-        document.getElementById('cfg-address').value = state.settings.address || '';
-        document.getElementById('cfg-whatsapp').value = state.settings.whatsapp || '';
-        document.getElementById('cfg-admin-pin').value = state.settings.adminPin || '1234';
-      }
-
-      function bindEvents() {
-        document.getElementById('btn-retail').addEventListener('click', function () {
-          activeMode = 'retail';
-          adminViewActive = false;
-          applyPageView();
-          renderHeader();
-          renderProducts();
-          renderInvoicePreview();
-        });
-
-        document.getElementById('btn-wholesale').addEventListener('click', function () {
-          if (activeWsSession && activeWsSession.expiresAt > Date.now()) {
-            activeMode = 'wholesale';
-            adminViewActive = false;
-            applyPageView();
-            renderHeader();
-            renderProducts();
-            renderInvoicePreview();
-          } else {
-            openPinModal('wholesale');
-          }
-        });
-
-        document.getElementById('ws-lock-btn').addEventListener('click', function () {
-          lockWholesale('Wholesale locked.');
-        });
-
-        document.getElementById('btn-admin').addEventListener('click', function () {
-          if (adminUnlocked) openAdminWorkspace();
-          else openPinModal('admin');
-        });
-
-        document.getElementById('back-to-store-btn').addEventListener('click', function () {
-          adminViewActive = false;
-          applyPageView();
-        });
-
-        document.getElementById('lock-admin-btn').addEventListener('click', function () {
-          adminUnlocked = false;
-          adminViewActive = false;
-          applyPageView();
-          showToast('Owner / Admin workspace locked.');
-        });
-
-        document.querySelectorAll('.admin-tab-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            switchAdminTab(btn.getAttribute('data-admin-tab'));
-          });
-        });
-
-        document.getElementById('search-input').addEventListener('input', function (e) {
-          searchQuery = e.target.value || '';
-          renderProducts();
-        });
-
-        document.getElementById('customer-name-input').addEventListener('input', renderInvoicePreview);
-
-        document.getElementById('clear-cart-btn').addEventListener('click', function () {
-          cart = {};
-          renderProducts();
-          renderInvoicePreview();
-        });
-
-        document.getElementById('stock-only-btn').addEventListener('click', function () {
-          inStockOnly = !inStockOnly;
-          const btn = document.getElementById('stock-only-btn');
-          btn.setAttribute('aria-pressed', String(inStockOnly));
-          btn.className = inStockOnly
-            ? 'shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-emerald-600 text-white border border-emerald-700 shadow-sm transition flex items-center justify-center gap-1.5'
-            : 'shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-emerald-800 border border-emerald-300 hover:bg-emerald-50 transition flex items-center justify-center gap-1.5';
-          renderProducts();
-        });
-
-        document.getElementById('sticky-final-bill-btn').addEventListener('click', submitFinalBillRequest);
-        document.getElementById('whatsapp-bill-btn').addEventListener('click', function () {
-          shareBillWhatsApp(lastPendingBill);
-        });
-        document.getElementById('print-bill-btn').addEventListener('click', function () {
-          window.print();
-        });
-
-        document.getElementById('approval-modal-close').addEventListener('click', closeApprovalModal);
-        document.getElementById('approval-done-btn').addEventListener('click', closeApprovalModal);
-        document.getElementById('approval-wa-btn').addEventListener('click', function () {
-          shareBillWhatsApp(lastPendingBill);
-        });
-        document.getElementById('approval-print-btn').addEventListener('click', function () {
-          window.print();
-        });
-
-        document.getElementById('pin-modal-close').addEventListener('click', closePinModal);
-        document.getElementById('pin-modal-cancel').addEventListener('click', closePinModal);
-        document.getElementById('pin-modal-submit').addEventListener('click', submitPinModal);
-        document.getElementById('pin-modal-input').addEventListener('keydown', function (e) {
-          if (e.key === 'Enter') submitPinModal();
-        });
-
-        document.getElementById('rename-cat-cancel').addEventListener('click', function () {
-          document.getElementById('rename-cat-modal').classList.add('hidden');
-        });
-        document.getElementById('rename-cat-save').addEventListener('click', function () {
-          const idx = Number(document.getElementById('rename-cat-index').value);
-          const oldName = state.categories[idx];
-          const nextName = (document.getElementById('rename-cat-input').value || '').trim();
-          if (!oldName || !nextName || nextName === oldName) {
-            document.getElementById('rename-cat-modal').classList.add('hidden');
-            return;
-          }
-          if (state.categories.includes(nextName)) {
-            showToast('Category already exists.', 'error');
-            return;
-          }
-          state.categories[idx] = nextName;
-          state.products.forEach(function (p) {
-            if (p.category === oldName) p.category = nextName;
-          });
-          if (activeCategory === oldName) activeCategory = nextName;
-          saveState();
-          document.getElementById('rename-cat-modal').classList.add('hidden');
-          renderCategoryPills();
-          renderAdminCategories();
-          renderAdminProducts();
-          renderProducts();
-          showToast('Category renamed to ' + nextName + '.');
-        });
-
-        document.getElementById('prod-photo').addEventListener('change', async function (e) {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          const compressed = await compressImage(file);
-          if (compressed) setPhotoPreview(compressed);
-        });
-
-        document.getElementById('clear-prod-photo-btn').addEventListener('click', function () {
-          document.getElementById('prod-photo').value = '';
-          setPhotoPreview('');
-        });
-
-        document.getElementById('cancel-edit-prod-btn').addEventListener('click', resetProductForm);
-        document.getElementById('product-form').addEventListener('submit', async function (e) {
-          e.preventDefault();
-          const rawEditId = (document.getElementById('prod-edit-id').value || '').trim();
-          const name = document.getElementById('prod-name').value.trim();
-          const category = document.getElementById('prod-category').value;
-          const retail = parseInt(document.getElementById('prod-retail').value, 10) || 0;
-          const wholesale = parseInt(document.getElementById('prod-wholesale').value, 10) || 0;
-          const inStock = document.getElementById('prod-instock').checked;
-          const fileInput = document.getElementById('prod-photo');
-          const file = fileInput && fileInput.files ? fileInput.files[0] : null;
-          if (!name) return;
-
-          let finalPhoto = editingPhotoData;
-          if (file) {
-            finalPhoto = await compressImage(file);
-          }
-
-          if (rawEditId) {
-            const editId = Number(rawEditId);
-            const p = state.products.find(function (x) { return Number(x.id) === editId; });
-            if (p) {
-              p.name = name;
-              p.category = category;
-              p.retail = retail;
-              p.wholesale = wholesale;
-              p.inStock = inStock;
-              p.photo = finalPhoto;
-              if (!inStock) delete cart[p.id];
-              showToast('Saved changes for ' + name);
-            } else {
-              showToast('Could not find product to update.', 'error');
-            }
-          } else {
-            state.products.unshift({
-              id: Date.now(),
-              name: name,
-              category: category,
-              retail: retail,
-              wholesale: wholesale,
-              photo: finalPhoto || '',
-              inStock: inStock
-            });
-            showToast('Added ' + name);
-          }
-
-          saveState();
-          resetProductForm();
-          renderAdminProducts();
-          renderProducts();
-          renderInvoicePreview();
-        });
-
-        document.getElementById('category-form').addEventListener('submit', function (e) {
-          e.preventDefault();
-          const input = document.getElementById('new-category-input');
-          const name = input.value.trim();
-          if (!name) return;
-          if (state.categories.includes(name)) {
-            showToast('Category already exists.', 'error');
-            return;
-          }
-          state.categories.push(name);
-          input.value = '';
-          saveState();
-          renderCategoryPills();
-          renderAdminCategories();
-          renderAdminCategoryOptions();
-          showToast('Category added.');
-        });
-
-        document.getElementById('gen-pin-btn').addEventListener('click', function () {
-          document.getElementById('ws-pin-code').value = String(Math.floor(1000 + Math.random() * 9000));
-        });
-
-        document.getElementById('ws-pin-form').addEventListener('submit', function (e) {
-          e.preventDefault();
-          const customerName = document.getElementById('ws-cust-name').value.trim();
-          const pin = document.getElementById('ws-pin-code').value.trim();
-          const hours = Number(document.getElementById('ws-expiry-hours').value) || 24;
-          const oneTime = document.getElementById('ws-one-time').checked;
-          if (!customerName || pin.length < 4) return;
-
-          state.wholesalePins.unshift({
-            id: Date.now(),
-            customerName: customerName,
-            pin: pin,
-            oneTime: oneTime,
-            used: false,
-            revoked: false,
-            expiresAt: Date.now() + hours * 3600 * 1000
-          });
-          saveState();
-          document.getElementById('ws-pin-form').reset();
-          renderAdminPins();
-          showToast('Wholesale PIN generated for ' + customerName + '.');
-        });
-
-        document.getElementById('settings-form').addEventListener('submit', function (e) {
-          e.preventDefault();
-          state.settings.marathiTitle = document.getElementById('cfg-marathi').value.trim() || 'चांदवडकर फटाका';
-          state.settings.shopName = document.getElementById('cfg-shop').value.trim() || 'Chandwadkar Fataka';
-          state.settings.address = document.getElementById('cfg-address').value.trim() || 'Nashik, Maharashtra';
-          state.settings.whatsapp = document.getElementById('cfg-whatsapp').value.trim() || '919999999999';
-          state.settings.adminPin = document.getElementById('cfg-admin-pin').value.trim() || '1234';
-          saveState();
-          renderHeader();
-          renderInvoicePreview();
-          showToast('Shop settings saved.');
-        });
-
-        document.getElementById('copy-json-btn').addEventListener('click', function () {
-          const text = JSON.stringify(state, null, 2);
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          document.body.appendChild(ta);
-          ta.select();
-          try {
-            document.execCommand('copy');
-            showToast('JSON backup copied to clipboard.');
-          } catch (err) {
-            showToast('Could not copy JSON.', 'error');
-          }
-          document.body.removeChild(ta);
-        });
-
-        document.getElementById('export-json-btn').addEventListener('click', function () {
-          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'chandwadkar-fataka-backup-' + new Date().toISOString().slice(0, 10) + '.json';
-          a.click();
-          URL.revokeObjectURL(url);
-        });
-
-        document.getElementById('import-json-input').addEventListener('change', function (e) {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = function () {
-            try {
-              state = normalizeState(JSON.parse(reader.result));
-              cart = {};
-              lastPendingBill = null;
-              resetProductForm();
-              saveState();
-              renderHeader();
-              renderCategoryPills();
-              renderProducts();
-              renderInvoicePreview();
-              updatePendingBadge();
-              renderPendingApprovals();
-              renderAdminBills();
-              renderAdminProducts();
-              renderAdminCategories();
-              renderAdminPins();
-              syncSettingsForm();
-              showToast('Backup restored.');
-            } catch (err) {
-              showToast('Invalid JSON backup file.', 'error');
-            }
-          };
-          reader.readAsText(file);
-        });
-
-        document.getElementById('reset-demo-btn').addEventListener('click', function () {
-          state = cloneObj(DEFAULT_STATE);
-          cart = {};
-          lastPendingBill = null;
-          resetProductForm();
-          saveState();
-          renderHeader();
-          renderCategoryPills();
-          renderProducts();
-          renderInvoicePreview();
-          updatePendingBadge();
-          renderPendingApprovals();
-          renderAdminBills();
-          renderAdminProducts();
-          renderAdminCategories();
-          renderAdminPins();
-          syncSettingsForm();
-          showToast('Demo catalog restored.');
-        });
-      }
-
-      bindEvents();
-      renderHeader();
-      renderCategoryPills();
-      renderProducts();
-      renderInvoicePreview();
-      updatePendingBadge();
-      setInterval(updateWsCountdown, 1000);
-    })();
-  </script>
-</body>
-</html>
+      grid.innerHTML = items.map(p => {
+        const qty = cart[p.id] || 0;
+        const price = getUnitPrice(p);
+        return `
+          <article class="card ${p.inStock ? "" : "oos"}">
+            <div class="thumb">
+              ${p.photo ? `<img src="${p.photo}" alt="${p.name}" />` : p.category}
+              ${p.inStock ? "" : `<span class="badge-oos">Out of Stock</span>`}
+            </div>
+            <div class="card-body">
+              <div class="cat-tag">${p.category}</div>
+              <div class="title">${p.name}</div>
+              <div class="price">₹${price}</div>
+              <div class="qty-row">
+                <span style="font-size:0.78rem; color:${p.inStock ? "var(--ok)" : "var(--danger)"}; font-weight:700;">
+                  ${p.inStock ? "In Stock" : "Unavailable"}
+                </span>
+                <div class="stepper">
+                  <button onclick="changeQty('${p.id}', -1)" ${qty <= 0 ? "disab
