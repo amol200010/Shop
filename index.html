@@ -3,40 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <ti<!DOCTYPE html>
-<html lang="mr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>चांदवडकर फटाका • Chandwadkar Fataka</title>
   <style>
     :root {
       --gold: #f5c542;
-      --gold-dark: #b88412;
+      --gold-soft: #f9e08d;
       --crimson: #6d0d1b;
       --crimson-deep: #3d060e;
-      --bg: #fff8ee;
-      --card: #ffffff;
-      --ink: #231416;
-      --muted: #6e585a;
-      --border: #ead6be;
-      --ok: #157347;
-      --warn: #b45309;
+      --bg: #17080a;
+      --card: #261013;
+      --card-2: #33161a;
+      --text: #fff7e6;
+      --muted: #d9c2a5;
+      --border: rgba(245, 197, 66, 0.34);
+      --ok: #1f8a5b;
+      --warn: #d97706;
       --danger: #b91c1c;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      padding-bottom: 92px;
+      background: radial-gradient(circle at top, #360d13, var(--bg) 68%);
+      color: var(--text);
+      padding-bottom: 96px;
+      overflow-x: hidden;
     }
     header {
-      background: linear-gradient(135deg, var(--crimson-deep), var(--crimson));
-      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: linear-gradient(135deg, var(--crimson-deep), var(--crimson) 62%, #7d4f07);
       border-bottom: 3px solid var(--gold);
-      padding: 14px 16px;
+      padding: 12px 16px;
     }
     .hdr-inner {
       max-width: 1120px;
@@ -49,36 +48,46 @@
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand h1 { margin: 0; font-size: 1.25rem; color: var(--gold); }
-    .brand p { margin: 2px 0 0; font-size: 0.85rem; opacity: 0.92; }
+    .brand p { margin: 2px 0 0; font-size: 0.84rem; color: var(--gold-soft); opacity: 0.92; }
     .hdr-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .pill {
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: 999px;
       font-size: 0.78rem;
-      font-weight: 600;
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(245,197,66,0.45);
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(245, 197, 66, 0.5);
+      color: var(--text);
     }
-    button, input, select, textarea { font: inherit; }
-    .btn {
-      border: 1px solid transparent;
-      border-radius: 8px;
+    .pill.live {
+      background: rgba(31, 138, 91, 0.35);
+      border-color: #6ee7b7;
+      color: #d1fae5;
+    }
+    .pill.err {
+      background: rgba(185, 28, 28, 0.5);
+      border-color: #fca5a5;
+      color: #fee2e2;
+    }
+    button, input, select, textarea {
+      font: inherit;
+      color: var(--text);
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
       padding: 8px 12px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.88rem;
     }
-    .btn-gold { background: var(--gold); color: #261404; }
-    .btn-outline { background: transparent; color: #fff; border-color: rgba(245,197,66,0.6); }
-    .btn-dark { background: var(--crimson); color: #fff; }
-    .btn-soft { background: #f4e6d2; color: var(--ink); border-color: var(--border); }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    button { cursor: pointer; font-weight: 700; font-size: 0.88rem; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), #c88e1d); color: #261203; border-color: var(--gold); }
+    .btn-outline { background: transparent; color: #fff; border-color: rgba(245, 197, 66, 0.7); }
+    .btn-dark { background: var(--crimson); color: var(--gold-soft); border-color: var(--gold); }
+    .btn-soft { background: #3b1c20; color: var(--text); border-color: var(--border); }
+    .btn-danger { background: var(--danger); color: #fff; border-color: #fca5a5; }
 
     .wrap { max-width: 1120px; margin: 16px auto; padding: 0 14px; }
     .banner {
-      background: linear-gradient(90deg, #4b0913, #871627);
-      color: #fff;
+      background: linear-gradient(90deg, rgba(75, 9, 19, 0.95), rgba(135, 22, 39, 0.9) 65%, rgba(145, 92, 10, 0.92));
       border: 1px solid var(--gold);
       border-radius: 12px;
       padding: 14px 16px;
@@ -97,22 +106,17 @@
       gap: 8px;
       align-items: center;
     }
-    .toolbar input[type="search"] {
-      flex: 1 1 220px;
-      padding: 9px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #fff;
-    }
+    .toolbar input[type="search"] { flex: 1 1 220px; }
     .cat-btn {
       padding: 7px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: #fff;
-      cursor: pointer;
+      background: var(--card);
+      color: var(--text);
       font-size: 0.85rem;
+      font-weight: 600;
     }
-    .cat-btn.active { background: var(--crimson); color: var(--gold); border-color: var(--crimson); font-weight: 700; }
+    .cat-btn.active { background: var(--gold); color: #240c0e; border-color: var(--gold); font-weight: 800; }
 
     .grid {
       display: grid;
@@ -127,10 +131,10 @@
       display: flex;
       flex-direction: column;
     }
-    .card.oos { opacity: 0.72; }
+    .card.oos { opacity: 0.78; }
     .thumb {
-      height: 135px;
-      background: #2b090f;
+      height: 138px;
+      background: #1c070a;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -151,19 +155,25 @@
       font-weight: 700;
     }
     .card-body { padding: 11px 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
-    .cat-tag { font-size: 0.74rem; color: var(--muted); }
+    .cat-tag { font-size: 0.75rem; color: var(--muted); }
     .title { font-weight: 700; font-size: 0.98rem; }
-    .price { font-weight: 800; color: var(--crimson); font-size: 1.05rem; }
+    .price { font-weight: 800; color: var(--gold); font-size: 1.08rem; }
     .qty-row { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .stepper { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-    .stepper button { width: 32px; height: 32px; border: 0; background: #f7ece0; font-weight: 700; cursor: pointer; }
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--card-2);
+    }
+    .stepper button { width: 32px; height: 32px; border: 0; background: transparent; color: var(--gold-soft); padding: 0; }
     .stepper span { min-width: 30px; text-align: center; font-weight: 700; }
 
     .sticky-bar {
       position: fixed;
       left: 0; right: 0; bottom: 0;
-      background: #26070c;
-      color: #fff;
+      background: #1f060a;
       border-top: 2px solid var(--gold);
       padding: 10px 14px;
       z-index: 20;
@@ -180,7 +190,7 @@
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.62);
+      background: rgba(0, 0, 0, 0.72);
       display: none;
       z-index: 50;
       overflow: auto;
@@ -188,138 +198,169 @@
     }
     .overlay.open { display: block; }
     .panel {
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
-      background: #fff;
+      background: var(--card);
       border-radius: 14px;
       border: 2px solid var(--gold);
       padding: 18px;
     }
-    .panel-hdr { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .panel-hdr { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .tab { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border); background: #faf3e8; cursor: pointer; font-weight: 600; }
-    .tab.active { background: var(--crimson); color: var(--gold); }
+    .tab {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+    }
+    .tab.active { background: var(--gold); color: #240c0e; border-color: var(--gold); }
+    .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     th, td { border: 1px solid var(--border); padding: 8px; text-align: left; }
-    th { background: #fdf3e4; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; }
-    .form-grid input, .form-grid select, textarea {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+    th { background: var(--card-2); color: var(--gold-soft); }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .box { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; background: var(--card-2); }
+    .msg-ok { color: #6ee7b7; font-weight: 700; }
+    .msg-warn { color: #fcd34d; font-weight: 700; }
+    .toast {
+      position: fixed;
+      right: 16px;
+      bottom: 84px;
+      background: #22090d;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      z-index: 80;
+      display: none;
+      max-width: 340px;
     }
-    .box { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; background: #fffcf7; }
-    .msg-ok { color: var(--ok); font-weight: 700; }
-    .msg-warn { color: var(--warn); font-weight: 700; }
+    .toast.show { display: block; }
   </style>
 </head>
 <body>
+  <!-- Header with CF Emblem, Live Sync Badge, Mode Badge, Wholesale PIN & Owner/Admin -->
   <header>
     <div class="hdr-inner">
       <div class="brand">
         <svg width="46" height="46" viewBox="0 0 48 48" aria-label="CF Logo">
-          <circle cx="24" cy="24" r="22" fill="#3d060e" stroke="#f5c542" stroke-width="2.5"/>
-          <text x="24" y="29" text-anchor="middle" fill="#f5c542" font-size="16" font-weight="800">CF</text>
+          <circle cx="24" cy="24" r="22" fill="#3d060e" stroke="#f5c542" stroke-width="2.5" />
+          <circle cx="24" cy="24" r="18" fill="none" stroke="rgba(245,197,66,0.5)" stroke-dasharray="3 2" />
+          <text x="24" y="29" text-anchor="middle" fill="#f5c542" font-size="16" font-weight="900">CF</text>
         </svg>
         <div>
-          <h1>चांदवडकर फटाका</h1>
-          <p>Chandwadkar Fataka • Nashik, Maharashtra</p>
+          <h1 id="hdrShopName">चांदवडकर फटाका</h1>
+          <p id="hdrShopSub">Chandwadkar Fataka • Nashik, Maharashtra</p>
         </div>
       </div>
       <div class="hdr-actions">
         <span id="syncBadge" class="pill">Local Cache</span>
         <span id="modeBadge" class="pill">Mode: Retail</span>
-        <button class="btn btn-gold" onclick="openWholesaleModal()">Wholesale PIN</button>
-        <button class="btn btn-outline" onclick="openAdminGate()">Owner / Admin</button>
+        <button class="btn-gold" onclick="openWholesaleModal()">Wholesale PIN</button>
+        <button class="btn-outline" onclick="openAdminGate()">Owner / Admin</button>
       </div>
     </div>
   </header>
 
   <main class="wrap">
+    <!-- Retail / Wholesale Session Banner -->
     <section class="banner">
       <div>
-        <strong>अस्सल दर्जेदार फटाके</strong> — Retail खुला आहे; Wholesale साठी ग्राहक-निहाय PIN वापरा.
-        <div id="wholesaleStatus" style="font-size:0.85rem; margin-top:3px;"></div>
+        <strong id="bannerTitle">अस्सल दर्जेदार फटाके (Retail)</strong>
+        <div id="wholesaleStatus" style="font-size:0.85rem; margin-top:4px; color:var(--gold-soft);"></div>
+        <div id="hdrContact" style="font-size:0.8rem; margin-top:2px; color:var(--muted);"></div>
       </div>
-      <button id="exitWholesaleBtn" class="btn btn-soft" style="display:none;" onclick="exitWholesale()">Retail वर जा</button>
+      <button id="exitWholesaleBtn" class="btn-soft" style="display:none;" onclick="exitWholesale()">Retail वर जा</button>
     </section>
 
+    <!-- Search, In Stock Only & Dynamic Categories -->
     <div class="toolbar">
-      <input id="searchInput" type="search" placeholder="फटाका शोधा (Sparklers, Chakkar, Shots...)" oninput="renderCatalog()" />
+      <input id="searchInput" type="search" placeholder="फटाका शोधा (Sparklers, Flower Pots, Shots...)" oninput="renderCatalog()" />
       <button id="inStockBtn" class="cat-btn" onclick="toggleInStockOnly()">In Stock Only</button>
       <div id="categoryBar" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
     </div>
 
+    <!-- Product Catalog Grid -->
     <div id="catalogGrid" class="grid"></div>
   </main>
 
+  <!-- Sticky Bottom Cart Bar -->
   <div class="sticky-bar">
     <div class="sticky-inner">
       <div>
         <strong id="cartSummary">0 items • ₹0</strong>
-        <div style="font-size:0.78rem; opacity:0.85;">Order submit केल्यावर Owner approval नंतरच folder मध्ये bill save होईल.</div>
+        <div style="font-size:0.78rem; color:var(--muted);">Order submit केल्यावर Owner approval नंतरच bill save होईल.</div>
       </div>
-      <button id="submitOrderBtn" class="btn btn-gold" disabled onclick="openOrderModal()">Order पाठवा (Approval साठी)</button>
+      <button id="submitOrderBtn" class="btn-gold" disabled onclick="openOrderModal()">Order पाठवा (Approval साठी)</button>
     </div>
   </div>
 
+  <!-- Order Submission Modal -->
   <div id="orderModal" class="overlay">
     <div class="panel" style="max-width:560px;">
       <div class="panel-hdr">
-        <h3 style="margin:0;">Order Approval साठी पाठवा</h3>
-        <button class="btn btn-soft" onclick="closeModal('orderModal')">बंद करा</button>
+        <h3 style="margin:0; color:var(--gold);">Order Approval साठी पाठवा</h3>
+        <button class="btn-soft" onclick="closeModal('orderModal')">बंद करा</button>
       </div>
       <div class="form-grid">
         <input id="custName" placeholder="ग्राहकाचे नाव *" />
         <input id="custPhone" placeholder="मोबाईल नंबर *" />
       </div>
       <div id="orderItemsPreview" class="box"></div>
-      <button class="btn btn-dark" onclick="submitOrderForApproval()">Pending Approval मध्ये पाठवा</button>
+      <div id="orderModalMsg" style="margin-bottom:8px;"></div>
+      <button class="btn-dark" onclick="submitOrderForApproval()">Pending Approval मध्ये पाठवा</button>
     </div>
   </div>
 
+  <!-- Wholesale PIN Login Modal -->
   <div id="wholesaleModal" class="overlay">
     <div class="panel" style="max-width:440px;">
       <div class="panel-hdr">
-        <h3 style="margin:0;">Wholesale PIN Login</h3>
-        <button class="btn btn-soft" onclick="closeModal('wholesaleModal')">बंद करा</button>
+        <h3 style="margin:0; color:var(--gold);">Wholesale PIN Login</h3>
+        <button class="btn-soft" onclick="closeModal('wholesaleModal')">बंद करा</button>
       </div>
-      <input id="wholesalePinInput" placeholder="Customer PIN टाका (उदा. WS101)" style="width:100%; padding:9px; border:1px solid var(--border); border-radius:8px; margin-bottom:10px;" />
-      <button class="btn btn-dark" onclick="verifyWholesalePin()">Unlock Wholesale Rates</button>
+      <input id="wholesalePinInput" placeholder="Customer PIN टाका (उदा. WS101)" style="width:100%; margin-bottom:10px;" />
+      <button class="btn-dark" onclick="verifyWholesalePin()">Unlock Wholesale Rates</button>
       <p id="wholesaleMsg" style="margin-top:8px;"></p>
     </div>
   </div>
 
+  <!-- Owner / Admin PIN Gate Modal -->
   <div id="adminGateModal" class="overlay">
     <div class="panel" style="max-width:400px;">
       <div class="panel-hdr">
-        <h3 style="margin:0;">Owner / Admin Login</h3>
-        <button class="btn btn-soft" onclick="closeModal('adminGateModal')">बंद करा</button>
+        <h3 style="margin:0; color:var(--gold);">Owner / Admin Login</h3>
+        <button class="btn-soft" onclick="closeModal('adminGateModal')">बंद करा</button>
       </div>
-      <input id="adminPinInput" type="password" placeholder="Admin PIN (Default: 1234)" style="width:100%; padding:9px; border:1px solid var(--border); border-radius:8px; margin-bottom:10px;" />
-      <button class="btn btn-dark" onclick="verifyAdminPin()">Open Admin Panel</button>
+      <input id="adminPinInput" type="password" placeholder="Admin PIN (Default: 1234)" style="width:100%; margin-bottom:10px;" />
+      <button class="btn-dark" onclick="verifyAdminPin()">Open Admin Panel</button>
       <p id="adminGateMsg" style="margin-top:8px;"></p>
     </div>
   </div>
 
+  <!-- Full-Page Owner / Admin Workspace -->
   <div id="adminModal" class="overlay">
     <div class="panel">
       <div class="panel-hdr">
-        <h2 style="margin:0;">Owner / Admin Workspace</h2>
-        <div style="display:flex; gap:8px;">
-          <button class="btn btn-soft" onclick="openCloudModal()">Cloud Sync Setup</button>
-          <button class="btn btn-danger" onclick="closeModal('adminModal')">Exit Admin</button>
+        <h2 style="margin:0; color:var(--gold);">Owner / Admin Workspace</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn-soft" onclick="openCloudModal()">Cloud Sync Setup</button>
+          <button class="btn-danger" onclick="closeModal('adminModal')">Exit Admin</button>
         </div>
       </div>
 
       <div class="tabs">
         <button class="tab active" data-tab="products" onclick="switchAdminTab('products')">Products & Rates</button>
+        <button class="tab" data-tab="owner" onclick="switchAdminTab('owner')">Owner Info</button>
         <button class="tab" data-tab="approvals" onclick="switchAdminTab('approvals')">Pending Approvals (<span id="pendingCount">0</span>)</button>
         <button class="tab" data-tab="bills" onclick="switchAdminTab('bills')">Date-wise Bills</button>
         <button class="tab" data-tab="pins" onclick="switchAdminTab('pins')">Wholesale PINs</button>
       </div>
 
+      <!-- Products & Rates Tab -->
       <div id="tab-products">
         <form id="prodForm" class="box" onsubmit="saveProduct(event)">
           <input type="hidden" id="editProdId" />
@@ -336,45 +377,84 @@
               <input id="prodInStock" type="checkbox" checked /> In Stock
             </label>
             <div style="display:flex; gap:8px;">
-              <button type="submit" class="btn btn-dark">Save Product</button>
-              <button type="button" class="btn btn-soft" onclick="resetProdForm()">Clear</button>
+              <button type="submit" class="btn-dark">Save Product</button>
+              <button type="button" class="btn-soft" onclick="resetProdForm()">Clear</button>
             </div>
           </div>
           <div id="prodPhotoPreview" style="margin-top:8px; font-size:0.82rem; color:var(--muted);"></div>
         </form>
-        <div id="adminProdTable"></div>
+        <div id="adminProdTable" class="table-wrap"></div>
       </div>
 
+      <!-- Owner Info Tab -->
+      <div id="tab-owner" style="display:none;">
+        <form id="ownerForm" class="box" onsubmit="saveOwnerInfo(event)">
+          <div class="form-grid">
+            <input id="ownerShopName" placeholder="Shop Name *" required />
+            <input id="ownerSubtitle" placeholder="Subtitle / Location *" required />
+            <input id="ownerPhone" placeholder="Phone / WhatsApp" />
+            <input id="ownerAddress" placeholder="Full Address" />
+            <input id="ownerAdminPin" placeholder="Admin PIN (default 1234)" required />
+          </div>
+          <button type="submit" class="btn-gold">Save Owner Info</button>
+          <div id="ownerSaveMsg" style="margin-top:8px;"></div>
+        </form>
+      </div>
+
+      <!-- Pending Approvals Tab -->
       <div id="tab-approvals" style="display:none;"></div>
+
+      <!-- Date-wise Bills Tab -->
       <div id="tab-bills" style="display:none;"></div>
+
+      <!-- Wholesale PINs Tab -->
       <div id="tab-pins" style="display:none;"></div>
     </div>
   </div>
 
+  <!-- Firebase Cloud Sync Setup Modal -->
   <div id="cloudModal" class="overlay">
     <div class="panel" style="max-width:560px;">
       <div class="panel-hdr">
-        <h3 style="margin:0;">Firebase Cloud Sync Setup</h3>
-        <button class="btn btn-soft" onclick="closeModal('cloudModal')">बंद करा</button>
+        <h3 style="margin:0; color:var(--gold);">Firebase Cloud Sync Setup</h3>
+        <button class="btn-soft" onclick="closeModal('cloudModal')">बंद करा</button>
       </div>
       <p style="font-size:0.88rem; color:var(--muted);">
-        Firebase Web Config JSON येथे paste करा (collection: <code>shops/chandwadkar_v5</code>). Save केल्यावर सर्व phones वर live sync सुरू होईल.
+        Override JSON paste करा (doc: <code>shops/chandwadkar_v5</code>). Default config आधीच सेट आहे.
       </p>
       <textarea id="firebaseConfigInput" rows="7" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'></textarea>
-      <div style="display:flex; gap:8px; margin-top:10px;">
-        <button class="btn btn-dark" onclick="saveFirebaseConfig()">Save & Connect</button>
-        <button class="btn btn-soft" onclick="clearFirebaseConfig()">Use Local Cache Only</button>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+        <button class="btn-dark" onclick="saveFirebaseConfig()">Save & Connect</button>
+        <button class="btn-soft" onclick="clearFirebaseConfig()">Use Default / Local Cache</button>
       </div>
       <p id="cloudMsg" style="margin-top:8px;"></p>
     </div>
   </div>
 
+  <div id="toast" class="toast"></div>
+
   <script>
     const STORAGE_KEY = "fw_chandwadkar_v5";
     const FB_CFG_KEY = "fw_chandwadkar_fb_cfg_v1";
-    const ADMIN_PIN = "1234";
+
+    // Auto-connect Firebase Web Config for all customer devices on shops/chandwadkar_v5
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDDxaNPcorv5JLSgbX2sOlnbTT25xO38Lw",
+      authDomain: "chandwadkarfataka-c5030.firebaseapp.com",
+      projectId: "chandwadkarfataka-c5030",
+      storageBucket: "chandwadkarfataka-c5030.firebasestorage.app",
+      messagingSenderId: "1092248130853",
+      appId: "1:1092248130853:web:b87b66ae9327523aa5f6cc"
+    };
 
     const DEFAULT_STATE = {
+      owner: {
+        shopName: "चांदवडकर फटाका",
+        subtitle: "Chandwadkar Fataka • Nashik, Maharashtra",
+        phone: "",
+        address: "",
+        adminPin: "1234"
+      },
       products: [
         { id: "p1", name: "10cm Sparklers (Box)", category: "Sparklers", retail: 40, wholesale: 28, inStock: true, photo: "" },
         { id: "p2", name: "15cm Colour Sparklers", category: "Sparklers", retail: 75, wholesale: 55, inStock: true, photo: "" },
@@ -395,6 +475,29 @@
       return JSON.parse(JSON.stringify(obj));
     }
 
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 3000);
+    }
+
+    function normalizeState(rawObj) {
+      const base = cloneState(DEFAULT_STATE);
+      const parsed = rawObj && typeof rawObj === "object" ? rawObj : {};
+      const merged = {
+        ...base,
+        ...parsed,
+        owner: { ...base.owner, ...(parsed.owner || {}) }
+      };
+      if (!Array.isArray(merged.products) || merged.products.length === 0) merged.products = base.products;
+      if (!Array.isArray(merged.wholesalePins)) merged.wholesalePins = base.wholesalePins;
+      if (!Array.isArray(merged.pendingOrders)) merged.pendingOrders = [];
+      if (!merged.billsByDate || typeof merged.billsByDate !== "object") merged.billsByDate = {};
+      return merged;
+    }
+
     let state = loadLocalState();
     let cart = {};
     let activeCategory = "All";
@@ -406,34 +509,39 @@
 
     function loadLocalState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("fw_chandwadkar_v4");
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return cloneState(DEFAULT_STATE);
-        const parsed = JSON.parse(raw);
-        const merged = { ...cloneState(DEFAULT_STATE), ...(parsed || {}) };
-        if (!Array.isArray(merged.products) || merged.products.length === 0) {
-          merged.products = cloneState(DEFAULT_STATE.products);
-        }
-        if (!Array.isArray(merged.wholesalePins)) merged.wholesalePins = cloneState(DEFAULT_STATE.wholesalePins);
-        if (!Array.isArray(merged.pendingOrders)) merged.pendingOrders = [];
-        if (!merged.billsByDate || typeof merged.billsByDate !== "object") merged.billsByDate = {};
-        return merged;
+        return normalizeState(JSON.parse(raw));
       } catch {
         return cloneState(DEFAULT_STATE);
       }
     }
 
-    async function persistState() {
+    function setSyncBadge(text, variant) {
+      const badge = document.getElementById("syncBadge");
+      badge.textContent = text;
+      badge.classList.remove("live", "err");
+      if (variant) badge.classList.add(variant);
+    }
+
+    async function persistState(label = "Updated") {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.error("localStorage save error:", e);
+      } catch (err) {
+        console.error("localStorage error:", err);
       }
       if (fbDocRef && !isRemoteApplying) {
         try {
           await fbDocRef.set({ state, updatedAt: Date.now() }, { merge: true });
+          setSyncBadge("Live Sync", "live");
+          showToast(`${label} • Live Sync`);
         } catch (err) {
           console.error("Firestore write error:", err);
+          setSyncBadge("Sync Error", "err");
+          showToast(`${label} (Local) • Sync Error: ${err?.message || "Rules तपासा"}`);
         }
+      } else {
+        showToast(`${label} • Local Cache`);
       }
     }
 
@@ -452,23 +560,32 @@
     }
 
     function getUnitPrice(prod) {
-      const ws = getActiveWholesalePin();
-      return ws ? Number(prod.wholesale) : Number(prod.retail);
+      return getActiveWholesalePin() ? Number(prod.wholesale) : Number(prod.retail);
+    }
+
+    function renderOwnerHeader() {
+      const owner = state.owner || DEFAULT_STATE.owner;
+      document.getElementById("hdrShopName").textContent = owner.shopName || "चांदवडकर फटाका";
+      document.getElementById("hdrShopSub").textContent = owner.subtitle || "Chandwadkar Fataka • Nashik, Maharashtra";
+      const contact = [owner.phone, owner.address].filter(Boolean).join(" • ");
+      document.getElementById("hdrContact").textContent = contact;
     }
 
     function renderModeBanner() {
+      renderOwnerHeader();
       const ws = getActiveWholesalePin();
       document.getElementById("modeBadge").textContent = ws ? "Mode: Wholesale" : "Mode: Retail";
+      document.getElementById("bannerTitle").textContent = ws ? "Wholesale दर लागू (भांडवल/व्यापारी)" : "अस्सल दर्जेदार फटाके (Retail)";
       document.getElementById("wholesaleStatus").textContent = ws
         ? `Wholesale active: ${ws.customer} (${ws.code}) • Expires: ${new Date(ws.expiresAt).toLocaleString("en-IN")}`
-        : "Retail दर लागू आहेत.";
+        : "Retail खुला आहे; Wholesale साठी ग्राहक-निहाय PIN वापरा.";
       document.getElementById("exitWholesaleBtn").style.display = ws ? "inline-block" : "none";
     }
 
     function renderCategories() {
       const cats = ["All", ...new Set(state.products.map(p => p.category).filter(Boolean))];
-      const bar = document.getElementById("categoryBar");
-      bar.innerHTML = cats.map(c =>
+      if (activeCategory !== "All" && !cats.includes(activeCategory)) activeCategory = "All";
+      document.getElementById("categoryBar").innerHTML = cats.map(c =>
         `<button class="cat-btn ${activeCategory === c ? "active" : ""}" onclick="setCategory('${c.replace(/'/g, "\\'")}')">${c}</button>`
       ).join("");
       document.getElementById("catList").innerHTML = cats.filter(c => c !== "All").map(c => `<option value="${c}">`).join("");
@@ -488,6 +605,7 @@
       const grid = document.getElementById("catalogGrid");
       if (!items.length) {
         grid.innerHTML = `<div class="box">कोणतेही products सापडले नाहीत.</div>`;
+        renderCartBar();
         return;
       }
 
@@ -505,7 +623,7 @@
               <div class="title">${p.name}</div>
               <div class="price">₹${price}</div>
               <div class="qty-row">
-                <span style="font-size:0.78rem; color:${p.inStock ? "var(--ok)" : "var(--danger)"}; font-weight:700;">
+                <span style="font-size:0.78rem; color:${p.inStock ? "#6ee7b7" : "#fca5a5"}; font-weight:700;">
                   ${p.inStock ? "In Stock" : "Unavailable"}
                 </span>
                 <div class="stepper">
@@ -560,10 +678,12 @@
       wholesaleSession = { ...entry };
       closeModal("wholesaleModal");
       renderCatalog();
+      showToast(`Wholesale unlocked for ${entry.customer}`);
     }
     function exitWholesale() { wholesaleSession = null; renderCatalog(); }
 
     function openOrderModal() {
+      document.getElementById("orderModalMsg").textContent = "";
       const lines = Object.entries(cart).map(([id, qty]) => {
         const p = state.products.find(x => x.id === id);
         if (!p || !p.inStock || qty <= 0) return null;
@@ -572,14 +692,18 @@
       const grand = lines.reduce((s, x) => s + x.total, 0);
       document.getElementById("orderItemsPreview").innerHTML =
         lines.map(x => `<div>${x.name} × ${x.qty} = ₹${x.total}</div>`).join("") +
-        `<hr/><strong>Total: ₹${grand}</strong>`;
+        `<hr style="border-color:var(--border);" /><strong>Total: ₹${grand}</strong>`;
       document.getElementById("orderModal").classList.add("open");
     }
 
     async function submitOrderForApproval() {
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
-      if (!name || !phone) return alert("नाव आणि मोबाईल नंबर टाका.");
+      const msgEl = document.getElementById("orderModalMsg");
+      if (!name || !phone) {
+        msgEl.innerHTML = `<span class="msg-warn">नाव आणि मोबाईल नंबर टाका.</span>`;
+        return;
+      }
       const items = Object.entries(cart).map(([id, qty]) => {
         const p = state.products.find(x => x.id === id);
         if (!p || !p.inStock || qty <= 0) return null;
@@ -597,13 +721,12 @@
         total: items.reduce((s, x) => s + x.total, 0)
       };
       state.pendingOrders.unshift(order);
-      await persistState();
+      await persistState("Order sent");
       cart = {};
       document.getElementById("custName").value = "";
       document.getElementById("custPhone").value = "";
       closeModal("orderModal");
       renderCatalog();
-      alert("Order Pending Approval मध्ये पाठवला आहे. Owner approve केल्यावर Bill तयार होईल.");
     }
 
     function openAdminGate() {
@@ -612,7 +735,8 @@
       document.getElementById("adminGateModal").classList.add("open");
     }
     function verifyAdminPin() {
-      if (document.getElementById("adminPinInput").value.trim() !== ADMIN_PIN) {
+      const expectedPin = (state.owner && state.owner.adminPin) || "1234";
+      if (document.getElementById("adminPinInput").value.trim() !== expectedPin) {
         document.getElementById("adminGateMsg").innerHTML = `<span class="msg-warn">चुकीचा Admin PIN.</span>`;
         return;
       }
@@ -623,7 +747,7 @@
 
     function switchAdminTab(tab) {
       document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === tab));
-      ["products", "approvals", "bills", "pins"].forEach(k => {
+      ["products", "owner", "approvals", "bills", "pins"].forEach(k => {
         document.getElementById("tab-" + k).style.display = k === tab ? "block" : "none";
       });
       renderAdminAll();
@@ -632,9 +756,33 @@
     function renderAdminAll() {
       document.getElementById("pendingCount").textContent = state.pendingOrders.length;
       renderAdminProducts();
+      renderOwnerForm();
       renderApprovals();
       renderBillsByDate();
       renderPins();
+    }
+
+    function renderOwnerForm() {
+      const owner = state.owner || DEFAULT_STATE.owner;
+      document.getElementById("ownerShopName").value = owner.shopName || "";
+      document.getElementById("ownerSubtitle").value = owner.subtitle || "";
+      document.getElementById("ownerPhone").value = owner.phone || "";
+      document.getElementById("ownerAddress").value = owner.address || "";
+      document.getElementById("ownerAdminPin").value = owner.adminPin || "1234";
+    }
+
+    async function saveOwnerInfo(e) {
+      e.preventDefault();
+      state.owner = {
+        shopName: document.getElementById("ownerShopName").value.trim() || "चांदवडकर फटाका",
+        subtitle: document.getElementById("ownerSubtitle").value.trim() || "Chandwadkar Fataka • Nashik, Maharashtra",
+        phone: document.getElementById("ownerPhone").value.trim(),
+        address: document.getElementById("ownerAddress").value.trim(),
+        adminPin: document.getElementById("ownerAdminPin").value.trim() || "1234"
+      };
+      await persistState("Owner Info saved");
+      renderOwnerHeader();
+      document.getElementById("ownerSaveMsg").innerHTML = `<span class="msg-ok">Owner Info सेव्ह झाली आहे.</span>`;
     }
 
     function renderAdminProducts() {
@@ -648,16 +796,32 @@
                 <td>${p.category}</td>
                 <td>₹${p.retail}</td>
                 <td>₹${p.wholesale}</td>
-                <td><button class="btn btn-soft" onclick="toggleStock('${p.id}')">${p.inStock ? "In Stock" : "Out of Stock"}</button></td>
+                <td><button class="btn-soft" onclick="toggleStock('${p.id}')">${p.inStock ? "In Stock" : "Out of Stock"}</button></td>
                 <td style="display:flex; gap:6px;">
-                  <button class="btn btn-gold" onclick="editProduct('${p.id}')">Edit</button>
-                  <button class="btn btn-danger" onclick="deleteProduct('${p.id}')">Delete</button>
+                  <button type="button" class="btn-gold" data-edit-id="${p.id}">Edit</button>
+                  <button type="button" class="btn-danger" data-del-id="${p.id}">Delete</button>
                 </td>
               </tr>
             `).join("")}
           </tbody>
         </table>
       `;
+
+      const tableEl = document.getElementById("adminProdTable");
+      tableEl.querySelectorAll("[data-edit-id]").forEach(btn => {
+        btn.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          editProduct(btn.getAttribute("data-edit-id"));
+        });
+      });
+      tableEl.querySelectorAll("[data-del-id]").forEach(btn => {
+        btn.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          deleteProduct(btn.getAttribute("data-del-id"));
+        });
+      });
     }
 
     function handlePhotoUpload(e) {
@@ -672,16 +836,28 @@
     }
 
     function editProduct(id) {
-      const p = state.products.find(x => x.id === id);
+      const p = state.products.find(x => String(x.id) === String(id));
       if (!p) return;
+      switchAdminTab("products");
       document.getElementById("editProdId").value = p.id;
-      document.getElementById("prodName").value = p.name;
-      document.getElementById("prodCat").value = p.category;
-      document.getElementById("prodRetail").value = p.retail;
-      document.getElementById("prodWholesale").value = p.wholesale;
-      document.getElementById("prodInStock").checked = !!p.inStock;
+      document.getElementById("prodName").value = p.name || "";
+      document.getElementById("prodCat").value = p.category || "";
+      document.getElementById("prodRetail").value = Number(p.retail ?? 0);
+      document.getElementById("prodWholesale").value = Number(p.wholesale ?? 0);
+      document.getElementById("prodInStock").checked = Boolean(p.inStock);
+      const fileInput = document.getElementById("prodPhotoFile");
+      if (fileInput) fileInput.value = "";
       draftPhoto = p.photo || "";
-      document.getElementById("prodPhotoPreview").textContent = draftPhoto ? "सध्याचा photo कायम राहील." : "Photo नाही.";
+      document.getElementById("prodPhotoPreview").textContent = draftPhoto
+        ? "सध्याचा photo कायम राहील (नवीन file निवडल्यासच बदलेल)."
+        : "Photo नाही.";
+      const formEl = document.getElementById("prodForm");
+      if (formEl) {
+        formEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      const nameInput = document.getElementById("prodName");
+      if (nameInput) nameInput.focus({ preventScroll: true });
+      showToast(`Editing: ${p.name}`);
     }
 
     function resetProdForm() {
@@ -706,7 +882,7 @@
       };
       if (existing) state.products = state.products.map(x => x.id === id ? item : x);
       else state.products.unshift(item);
-      await persistState();
+      await persistState(existing ? "Product updated" : "Product added");
       resetProdForm();
       renderCatalog();
       renderAdminProducts();
@@ -714,14 +890,17 @@
 
     async function toggleStock(id) {
       state.products = state.products.map(p => p.id === id ? { ...p, inStock: !p.inStock } : p);
-      await persistState();
+      const updated = state.products.find(p => p.id === id);
+      if (updated && !updated.inStock && cart[id]) delete cart[id];
+      await persistState("Stock updated");
       renderCatalog();
       renderAdminProducts();
     }
 
     async function deleteProduct(id) {
       state.products = state.products.filter(p => p.id !== id);
-      await persistState();
+      delete cart[id];
+      await persistState("Product deleted");
       renderCatalog();
       renderAdminProducts();
     }
@@ -735,9 +914,9 @@
       el.innerHTML = state.pendingOrders.map(o => `
         <div class="box">
           <strong>${o.id}</strong> • ${o.customerName} (${o.customerPhone}) • ${o.mode} • <strong>₹${o.total}</strong>
-          <div style="margin:6px 0; font-size:0.88rem;">${o.items.map(i => `${i.name} × ${i.qty} (₹${i.total})`).join(", ")}</div>
-          <button class="btn btn-dark" onclick="approveOrder('${o.id}')">Approve & Save Bill</button>
-          <button class="btn btn-danger" onclick="rejectOrder('${o.id}')">Reject</button>
+          <div style="margin:6px 0; font-size:0.88rem; color:var(--muted);">${o.items.map(i => `${i.name} × ${i.qty} (₹${i.total})`).join(", ")}</div>
+          <button class="btn-dark" onclick="approveOrder('${o.id}')">Approve & Save Bill</button>
+          <button class="btn-danger" onclick="rejectOrder('${o.id}')">Reject</button>
         </div>
       `).join("");
     }
@@ -749,13 +928,13 @@
       const dateKey = new Date().toISOString().slice(0, 10);
       state.billsByDate[dateKey] = state.billsByDate[dateKey] || [];
       state.billsByDate[dateKey].unshift({ ...order, approvedAt: new Date().toISOString() });
-      await persistState();
+      await persistState(`Bill ${dateKey}`);
       renderAdminAll();
     }
 
     async function rejectOrder(id) {
       state.pendingOrders = state.pendingOrders.filter(o => o.id !== id);
-      await persistState();
+      await persistState("Order rejected");
       renderAdminAll();
     }
 
@@ -785,21 +964,23 @@
             <input id="newPinCustomer" placeholder="ग्राहकाचे नाव" />
             <input id="newPinDays" type="number" min="1" value="7" placeholder="Validity (दिवस)" />
           </div>
-          <button class="btn btn-dark" onclick="addWholesalePin()">Add PIN</button>
+          <button class="btn-dark" onclick="addWholesalePin()">Add PIN</button>
         </div>
-        <table>
-          <thead><tr><th>PIN</th><th>Customer</th><th>Expires</th><th>Action</th></tr></thead>
-          <tbody>
-            ${state.wholesalePins.map(p => `
-              <tr>
-                <td>${p.code}</td>
-                <td>${p.customer}</td>
-                <td>${new Date(p.expiresAt).toLocaleDateString("en-IN")}</td>
-                <td><button class="btn btn-danger" onclick="removePin('${p.code}')">Remove</button></td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>PIN</th><th>Customer</th><th>Expires</th><th>Action</th></tr></thead>
+            <tbody>
+              ${state.wholesalePins.map(p => `
+                <tr>
+                  <td>${p.code}</td>
+                  <td>${p.customer}</td>
+                  <td>${new Date(p.expiresAt).toLocaleDateString("en-IN")}</td>
+                  <td><button class="btn-danger" onclick="removePin('${p.code}')">Remove</button></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
       `;
     }
 
@@ -810,18 +991,19 @@
       if (!code || !customer) return;
       state.wholesalePins = state.wholesalePins.filter(p => p.code !== code);
       state.wholesalePins.push({ code, customer, expiresAt: Date.now() + days * 864e5 });
-      await persistState();
+      await persistState(`PIN ${code}`);
       renderPins();
     }
 
     async function removePin(code) {
       state.wholesalePins = state.wholesalePins.filter(p => p.code !== code);
-      await persistState();
+      await persistState("PIN removed");
       renderPins();
     }
 
     function openCloudModal() {
-      document.getElementById("firebaseConfigInput").value = localStorage.getItem(FB_CFG_KEY) || "";
+      document.getElementById("firebaseConfigInput").value =
+        localStorage.getItem(FB_CFG_KEY) || JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
       document.getElementById("cloudMsg").textContent = "";
       document.getElementById("cloudModal").classList.add("open");
     }
@@ -838,544 +1020,70 @@
       }
     }
 
-    function clearFirebaseConfig() {
+    async function clearFirebaseConfig() {
       localStorage.removeItem(FB_CFG_KEY);
-      fbDocRef = null;
-      document.getElementById("syncBadge").textContent = "Local Cache";
-      document.getElementById("cloudMsg").textContent = "Local cache mode active.";
+      await initFirebaseSync();
+      document.getElementById("cloudMsg").textContent = "Default Firebase config active.";
     }
 
     async function initFirebaseSync() {
       const raw = localStorage.getItem(FB_CFG_KEY);
-      if (!raw) return;
+      let cfg = null;
+      if (raw) {
+        try { cfg = JSON.parse(raw); } catch (err) { console.error("Override JSON invalid:", err); }
+      }
+      if (!cfg && DEFAULT_FIREBASE_CONFIG.apiKey && !DEFAULT_FIREBASE_CONFIG.apiKey.startsWith("YOUR_")) {
+        cfg = DEFAULT_FIREBASE_CONFIG;
+      }
+      if (!cfg) {
+        fbDocRef = null;
+        setSyncBadge("Local Cache", "");
+        return;
+      }
+
       try {
-        const cfg = JSON.parse(raw);
         const { initializeApp, getApps } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
         const { getFirestore, doc, onSnapshot, setDoc } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
         const app = getApps().length ? getApps()[0] : initializeApp(cfg);
         const db = getFirestore(app);
         const ref = doc(db, "shops", "chandwadkar_v5");
         fbDocRef = { set: (data, opts) => setDoc(ref, data, opts) };
-        document.getElementById("syncBadge").textContent = "Live Sync";
+        setSyncBadge("Live Sync", "live");
 
         onSnapshot(ref, (snap) => {
           if (!snap.exists()) return;
           const remote = snap.data()?.state;
           if (!remote) return;
           isRemoteApplying = true;
-          const merged = { ...cloneState(DEFAULT_STATE), ...remote };
-          if (Array.isArray(merged.products) && merged.products.length > 0) {
-            state = merged;
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            renderCatalog();
-            if (document.getElementById("adminModal").classList.contains("open")) renderAdminAll();
-          }
+          state = normalizeState(remote);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderCatalog();
+          if (document.getElementById("adminModal").classList.contains("open")) renderAdminAll();
           isRemoteApplying = false;
+        }, (err) => {
+          console.error("Firestore snapshot error:", err);
+          setSyncBadge("Sync Error", "err");
+          showToast(`Sync Error: ${err?.message || "Firestore Rules तपासा"}`);
         });
       } catch (err) {
         console.error("Firebase init failed:", err);
-        document.getElementById("syncBadge").textContent = "Sync Error";
+        fbDocRef = null;
+        setSyncBadge("Sync Error", "err");
       }
     }
 
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
+    setInterval(() => {
+      if (wholesaleSession && Date.now() > wholesaleSession.expiresAt) {
+        wholesaleSession = null;
+        renderCatalog();
+        showToast("Wholesale PIN expired; switched to Retail.");
+      }
+    }, 15000);
+
     renderCatalog();
     initFirebaseSync();
   </script>
 </body>
-</html>tle>चांदवडकर फटाका • Chandwadkar Fataka</title>
-  <style>
-    :root {
-      --gold: #f5c542;
-      --gold-dark: #b88412;
-      --crimson: #6d0d1b;
-      --crimson-deep: #3d060e;
-      --bg: #fff8ee;
-      --card: #ffffff;
-      --ink: #231416;
-      --muted: #6e585a;
-      --border: #ead6be;
-      --ok: #157347;
-      --warn: #b45309;
-      --danger: #b91c1c;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      padding-bottom: 92px;
-    }
-    header {
-      background: linear-gradient(135deg, var(--crimson-deep), var(--crimson));
-      color: #fff;
-      border-bottom: 3px solid var(--gold);
-      padding: 14px 16px;
-    }
-    .hdr-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand h1 { margin: 0; font-size: 1.25rem; color: var(--gold); }
-    .brand p { margin: 2px 0 0; font-size: 0.85rem; opacity: 0.92; }
-    .hdr-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .pill {
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(245,197,66,0.45);
-    }
-    button, input, select, textarea {
-      font: inherit;
-    }
-    .btn {
-      border: 1px solid transparent;
-      border-radius: 8px;
-      padding: 8px 12px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.88rem;
-    }
-    .btn-gold { background: var(--gold); color: #261404; }
-    .btn-outline { background: transparent; color: #fff; border-color: rgba(245,197,66,0.6); }
-    .btn-dark { background: var(--crimson); color: #fff; }
-    .btn-soft { background: #f4e6d2; color: var(--ink); border-color: var(--border); }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .wrap { max-width: 1120px; margin: 16px auto; padding: 0 14px; }
-    .banner {
-      background: linear-gradient(90deg, #4b0913, #871627);
-      color: #fff;
-      border: 1px solid var(--gold);
-      border-radius: 12px;
-      padding: 14px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .banner strong { color: var(--gold); }
-
-    .toolbar {
-      margin: 14px 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-    .toolbar input[type="search"] {
-      flex: 1 1 220px;
-      padding: 9px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #fff;
-    }
-    .cat-btn {
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-      cursor: pointer;
-      font-size: 0.85rem;
-    }
-    .cat-btn.active { background: var(--crimson); color: var(--gold); border-color: var(--crimson); font-weight: 700; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
-      gap: 12px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .card.oos { opacity: 0.72; }
-    .thumb {
-      height: 135px;
-      background: #2b090f;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      color: var(--gold);
-      font-weight: 700;
-    }
-    .thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .badge-oos {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      background: var(--danger);
-      color: #fff;
-      font-size: 0.74rem;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-    .card-body { padding: 11px 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
-    .cat-tag { font-size: 0.74rem; color: var(--muted); }
-    .title { font-weight: 700; font-size: 0.98rem; }
-    .price { font-weight: 800; color: var(--crimson); font-size: 1.05rem; }
-    .qty-row { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .stepper { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-    .stepper button { width: 32px; height: 32px; border: 0; background: #f7ece0; font-weight: 700; cursor: pointer; }
-    .stepper span { min-width: 30px; text-align: center; font-weight: 700; }
-
-    .sticky-bar {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      background: #26070c;
-      color: #fff;
-      border-top: 2px solid var(--gold);
-      padding: 10px 14px;
-      z-index: 20;
-    }
-    .sticky-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.62);
-      display: none;
-      z-index: 50;
-      overflow: auto;
-      padding: 18px;
-    }
-    .overlay.open { display: block; }
-    .panel {
-      max-width: 980px;
-      margin: 0 auto;
-      background: #fff;
-      border-radius: 14px;
-      border: 2px solid var(--gold);
-      padding: 18px;
-    }
-    .panel-hdr { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .tab { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border); background: #faf3e8; cursor: pointer; font-weight: 600; }
-    .tab.active { background: var(--crimson); color: var(--gold); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th, td { border: 1px solid var(--border); padding: 8px; text-align: left; }
-    th { background: #fdf3e4; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; }
-    .form-grid input, .form-grid select, textarea {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-    .box { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; background: #fffcf7; }
-    .msg-ok { color: var(--ok); font-weight: 700; }
-    .msg-warn { color: var(--warn); font-weight: 700; }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="hdr-inner">
-      <div class="brand">
-        <svg width="46" height="46" viewBox="0 0 48 48" aria-label="CF Logo">
-          <circle cx="24" cy="24" r="22" fill="#3d060e" stroke="#f5c542" stroke-width="2.5"/>
-          <text x="24" y="29" text-anchor="middle" fill="#f5c542" font-size="16" font-weight="800">CF</text>
-        </svg>
-        <div>
-          <h1>चांदवडकर फटाका</h1>
-          <p>Chandwadkar Fataka • Nashik, Maharashtra</p>
-        </div>
-      </div>
-      <div class="hdr-actions">
-        <span id="syncBadge" class="pill">Local Cache</span>
-        <span id="modeBadge" class="pill">Mode: Retail</span>
-        <button class="btn btn-gold" onclick="openWholesaleModal()">Wholesale PIN</button>
-        <button class="btn btn-outline" onclick="openAdminGate()">Owner / Admin</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <section class="banner">
-      <div>
-        <strong>अस्सल दर्जेदार फटाके</strong> — Retail खुला आहे; Wholesale साठी ग्राहक-निहाय PIN वापरा.
-        <div id="wholesaleStatus" style="font-size:0.85rem; margin-top:3px;"></div>
-      </div>
-      <button id="exitWholesaleBtn" class="btn btn-soft" style="display:none;" onclick="exitWholesale()">Retail वर जा</button>
-    </section>
-
-    <div class="toolbar">
-      <input id="searchInput" type="search" placeholder="फटाका शोधा (Sparklers, Chakkar, Shots...)" oninput="renderCatalog()" />
-      <button id="inStockBtn" class="cat-btn" onclick="toggleInStockOnly()">In Stock Only</button>
-      <div id="categoryBar" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
-    </div>
-
-    <div id="catalogGrid" class="grid"></div>
-  </main>
-
-  <div class="sticky-bar">
-    <div class="sticky-inner">
-      <div>
-        <strong id="cartSummary">0 items • ₹0</strong>
-        <div style="font-size:0.78rem; opacity:0.85;">Order submit केल्यावर Owner approval नंतरच folder मध्ये bill save होईल.</div>
-      </div>
-      <button id="submitOrderBtn" class="btn btn-gold" disabled onclick="openOrderModal()">Order पाठवा (Approval साठी)</button>
-    </div>
-  </div>
-
-  <!-- Order Modal -->
-  <div id="orderModal" class="overlay">
-    <div class="panel" style="max-width:560px;">
-      <div class="panel-hdr">
-        <h3 style="margin:0;">Order Approval साठी पाठवा</h3>
-        <button class="btn btn-soft" onclick="closeModal('orderModal')">बंद करा</button>
-      </div>
-      <div class="form-grid">
-        <input id="custName" placeholder="ग्राहकाचे नाव *" />
-        <input id="custPhone" placeholder="मोबाईल नंबर *" />
-      </div>
-      <div id="orderItemsPreview" class="box"></div>
-      <button class="btn btn-dark" onclick="submitOrderForApproval()">Pending Approval मध्ये पाठवा</button>
-    </div>
-  </div>
-
-  <!-- Wholesale Modal -->
-  <div id="wholesaleModal" class="overlay">
-    <div class="panel" style="max-width:440px;">
-      <div class="panel-hdr">
-        <h3 style="margin:0;">Wholesale PIN Login</h3>
-        <button class="btn btn-soft" onclick="closeModal('wholesaleModal')">बंद करा</button>
-      </div>
-      <input id="wholesalePinInput" placeholder="Customer PIN टाका (उदा. WS101)" style="width:100%; padding:9px; border:1px solid var(--border); border-radius:8px; margin-bottom:10px;" />
-      <button class="btn btn-dark" onclick="verifyWholesalePin()">Unlock Wholesale Rates</button>
-      <p id="wholesaleMsg" style="margin-top:8px;"></p>
-    </div>
-  </div>
-
-  <!-- Admin PIN Gate -->
-  <div id="adminGateModal" class="overlay">
-    <div class="panel" style="max-width:400px;">
-      <div class="panel-hdr">
-        <h3 style="margin:0;">Owner / Admin Login</h3>
-        <button class="btn btn-soft" onclick="closeModal('adminGateModal')">बंद करा</button>
-      </div>
-      <input id="adminPinInput" type="password" placeholder="Admin PIN (Default: 1234)" style="width:100%; padding:9px; border:1px solid var(--border); border-radius:8px; margin-bottom:10px;" />
-      <button class="btn btn-dark" onclick="verifyAdminPin()">Open Admin Panel</button>
-      <p id="adminGateMsg" style="margin-top:8px;"></p>
-    </div>
-  </div>
-
-  <!-- Full-Page Admin Workspace -->
-  <div id="adminModal" class="overlay">
-    <div class="panel">
-      <div class="panel-hdr">
-        <h2 style="margin:0;">Owner / Admin Workspace</h2>
-        <div style="display:flex; gap:8px;">
-          <button class="btn btn-soft" onclick="openCloudModal()">Cloud Sync Setup</button>
-          <button class="btn btn-danger" onclick="closeModal('adminModal')">Exit Admin</button>
-        </div>
-      </div>
-
-      <div class="tabs">
-        <button class="tab active" data-tab="products" onclick="switchAdminTab('products')">Products & Rates</button>
-        <button class="tab" data-tab="approvals" onclick="switchAdminTab('approvals')">Pending Approvals (<span id="pendingCount">0</span>)</button>
-        <button class="tab" data-tab="bills" onclick="switchAdminTab('bills')">Date-wise Bills</button>
-        <button class="tab" data-tab="pins" onclick="switchAdminTab('pins')">Wholesale PINs</button>
-      </div>
-
-      <div id="tab-products">
-        <form id="prodForm" class="box" onsubmit="saveProduct(event)">
-          <input type="hidden" id="editProdId" />
-          <div class="form-grid">
-            <input id="prodName" placeholder="Product नाव *" required />
-            <input id="prodCat" list="catList" placeholder="Category *" required />
-            <datalist id="catList"></datalist>
-            <input id="prodRetail" type="number" min="0" placeholder="Retail Rate (₹) *" required />
-            <input id="prodWholesale" type="number" min="0" placeholder="Wholesale Rate (₹) *" required />
-            <input id="prodPhotoFile" type="file" accept="image/*" onchange="handlePhotoUpload(event)" />
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;">
-            <label style="display:inline-flex; gap:6px; align-items:center;">
-              <input id="prodInStock" type="checkbox" checked /> In Stock
-            </label>
-            <div style="display:flex; gap:8px;">
-              <button type="submit" class="btn btn-dark">Save Product</button>
-              <button type="button" class="btn btn-soft" onclick="resetProdForm()">Clear</button>
-            </div>
-          </div>
-          <div id="prodPhotoPreview" style="margin-top:8px; font-size:0.82rem; color:var(--muted);"></div>
-        </form>
-        <div id="adminProdTable"></div>
-      </div>
-
-      <div id="tab-approvals" style="display:none;"></div>
-      <div id="tab-bills" style="display:none;"></div>
-      <div id="tab-pins" style="display:none;"></div>
-    </div>
-  </div>
-
-  <!-- Cloud Sync Setup Modal -->
-  <div id="cloudModal" class="overlay">
-    <div class="panel" style="max-width:560px;">
-      <div class="panel-hdr">
-        <h3 style="margin:0;">Firebase Cloud Sync Setup</h3>
-        <button class="btn btn-soft" onclick="closeModal('cloudModal')">बंद करा</button>
-      </div>
-      <p style="font-size:0.88rem; color:var(--muted);">
-        Firebase Web Config JSON येथे paste करा (collection: <code>chandwadkar_v5</code>). Save केल्यावर सर्व phones वर live sync सुरू होईल.
-      </p>
-      <textarea id="firebaseConfigInput" rows="7" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'></textarea>
-      <div style="display:flex; gap:8px; margin-top:10px;">
-        <button class="btn btn-dark" onclick="saveFirebaseConfig()">Save & Connect</button>
-        <button class="btn btn-soft" onclick="clearFirebaseConfig()">Use Local Cache Only</button>
-      </div>
-      <p id="cloudMsg" style="margin-top:8px;"></p>
-    </div>
-  </div>
-
-  <script type="module">
-    const STORAGE_KEY = "fw_chandwadkar_v5";
-    const FB_CFG_KEY = "fw_chandwadkar_fb_cfg_v1";
-    const ADMIN_PIN = "1234";
-
-    const DEFAULT_STATE = {
-      products: [
-        { id: "p1", name: "10cm Sparklers (Box)", category: "Sparklers", retail: 40, wholesale: 28, inStock: true, photo: "" },
-        { id: "p2", name: "15cm Colour Sparklers", category: "Sparklers", retail: 75, wholesale: 55, inStock: true, photo: "" },
-        { id: "p3", name: "Big Flower Pot (10 pcs)", category: "Flower Pots", retail: 120, wholesale: 90, inStock: true, photo: "" },
-        { id: "p4", name: "Ashoka Flower Pot Special", category: "Flower Pots", retail: 160, wholesale: 120, inStock: false, photo: "" },
-        { id: "p5", name: "Ground Chakkar Deluxe", category: "Chakkars", retail: 95, wholesale: 70, inStock: true, photo: "" },
-        { id: "p6", name: "30 Shot Sky Cake", category: "Sky Shots", retail: 480, wholesale: 380, inStock: true, photo: "" }
-      ],
-      wholesalePins: [
-        { code: "WS101", customer: "Patil Traders", expiresAt: Date.now() + 7 * 864e5 },
-        { code: "WS102", customer: "Deshmukh Agencies", expiresAt: Date.now() + 3 * 864e5 }
-      ],
-      pendingOrders: [],
-      billsByDate: {}
-    };
-
-    let state = loadLocalState();
-    let cart = {};
-    let activeCategory = "All";
-    let inStockOnly = false;
-    let wholesaleSession = null; // { code, customer, expiresAt }
-    let draftPhoto = "";
-    let fbDb = null;
-    let fbDocRef = null;
-    let isRemoteApplying = false;
-
-    function loadLocalState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("fw_chandwadkar_v4");
-        if (!raw) return structuredClone(DEFAULT_STATE);
-        const parsed = JSON.parse(raw);
-        return { ...structuredClone(DEFAULT_STATE), ...parsed };
-      } catch {
-        return structuredClone(DEFAULT_STATE);
-      }
-    }
-
-    async function persistState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      if (fbDocRef && !isRemoteApplying) {
-        try {
-          await fbDocRef.set({ state, updatedAt: Date.now() }, { merge: true });
-        } catch (err) {
-          console.error("Firestore write error:", err);
-        }
-      }
-    }
-
-    function getActiveWholesalePin() {
-      if (!wholesaleSession) return null;
-      if (Date.now() > wholesaleSession.expiresAt) {
-        wholesaleSession = null;
-        return null;
-      }
-      const entry = state.wholesalePins.find(p => p.code === wholesaleSession.code && Date.now() <= p.expiresAt);
-      if (!entry) {
-        wholesaleSession = null;
-        return null;
-      }
-      return entry;
-    }
-
-    function getUnitPrice(prod) {
-      const ws = getActiveWholesalePin();
-      return ws ? Number(prod.wholesale) : Number(prod.retail);
-    }
-
-    function renderModeBanner() {
-      const ws = getActiveWholesalePin();
-      document.getElementById("modeBadge").textContent = ws ? "Mode: Wholesale" : "Mode: Retail";
-      document.getElementById("wholesaleStatus").textContent = ws
-        ? `Wholesale active: ${ws.customer} (${ws.code}) • Expires: ${new Date(ws.expiresAt).toLocaleString("en-IN")}`
-        : "Retail दर लागू आहेत.";
-      document.getElementById("exitWholesaleBtn").style.display = ws ? "inline-block" : "none";
-    }
-
-    function renderCategories() {
-      const cats = ["All", ...new Set(state.products.map(p => p.category).filter(Boolean))];
-      const bar = document.getElementById("categoryBar");
-      bar.innerHTML = cats.map(c =>
-        `<button class="cat-btn ${activeCategory === c ? "active" : ""}" onclick="setCategory('${c.replace(/'/g, "\\'")}')">${c}</button>`
-      ).join("");
-      document.getElementById("catList").innerHTML = cats.filter(c => c !== "All").map(c => `<option value="${c}">`).join("");
-    }
-
-    function renderCatalog() {
-      renderModeBanner();
-      renderCategories();
-      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const items = state.products.filter(p => {
-        if (activeCategory !== "All" && p.category !== activeCategory) return false;
-        if (inStockOnly && !p.inStock) return false;
-        if (q && !`${p.name} ${p.category}`.toLowerCase().includes(q)) return false;
-        return true;
-      });
-
-      const grid = document.getElementById("catalogGrid");
-      if (!items.length) {
-        grid.innerHTML = `<div class="box">कोणतेही products सापडले नाहीत.</div>`;
-        return;
-      }
-
-      grid.innerHTML = items.map(p => {
-        const qty = cart[p.id] || 0;
-        const price = getUnitPrice(p);
-        return `
-          <article class="card ${p.inStock ? "" : "oos"}">
-            <div class="thumb">
-              ${p.photo ? `<img src="${p.photo}" alt="${p.name}" />` : p.category}
-              ${p.inStock ? "" : `<span class="badge-oos">Out of Stock</span>`}
-            </div>
-            <div class="card-body">
-              <div class="cat-tag">${p.category}</div>
-              <div class="title">${p.name}</div>
-              <div class="price">₹${price}</div>
-              <div class="qty-row">
-                <span style="font-size:0.78rem; color:${p.inStock ? "var(--ok)" : "var(--danger)"}; font-weight:700;">
-                  ${p.inStock ? "In Stock" : "Unavailable"}
-                </span>
-                <div class="stepper">
-                  <button onclick="changeQty('${p.id}', -1)" ${qty <= 0 ? "disab
+</html>
